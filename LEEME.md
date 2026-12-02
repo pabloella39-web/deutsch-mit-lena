@@ -110,3 +110,8 @@ Nueva pestaña «Libro»: eliges el PDF del libro en tu tablet (queda guardado s
 - Cada libro guarda aparte los ejercicios detectados y tus respuestas y correcciones de cada página, así que no hay que repetir nada al volver. Se conservan al cerrar la app.
 - «⛶ Pantalla completa» muestra el libro ocupando toda la pantalla (sin barras del sistema), con una barra pequeña para pasar de página, hacer zoom, detectar y corregir. El botón Atrás del móvil sale de la pantalla completa.
 - «Quitar este libro de la app» borra el PDF y las respuestas de ese libro (pide confirmación).
+
+## v28 – Correcciones más justas
+- Traducir y transformar: si tu frase no coincide con la lista de respuestas, la app la revisa sola con Claude (sin pulsar nada) y la da por buena si está bien escrita y significa lo mismo, aunque use otra estructura (por ejemplo «um … zu gehen» en vez de «für den Supermarkt»).
+- La revisión juzga en dos pasos (gramática y significado) y no puede decir «es correcta» y a la vez marcarla mal.
+- Al crear ejercicios de traducir, se pide a Claude que incluya hasta 4 traducciones correctas distintas.

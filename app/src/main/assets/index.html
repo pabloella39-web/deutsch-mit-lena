@@ -1438,7 +1438,7 @@ function exPrompt(q, part){
   o.push('- "gap": one German sentence with exactly one blank written as ___ (three underscores). The learner types the missing part (1 to 3 words). In "hint" give the base form in brackets, like "(gehen)" or "(der Tisch)", or "" if not needed.');
   o.push('- "choice": one German sentence with exactly one blank ___ and 3 options (or 4); exactly one option is correct. EXCEPTION for vocabulary topics: prompt_de may be just a German word or phrase with NO blank, with Spanish meanings as options; then full_de is the German word/phrase.');
   o.push('- "order": a correct German sentence of 4 to 9 words; the app shuffles its words and the learner puts them back in order. Give its Spanish translation in "translation_es".');
-  o.push('- "translate": a natural Spanish sentence of 5 to 12 words in "prompt_es" that the learner must translate into German, written so the correct German needs the topic\'s grammar. In "answers" give the main German translation first and then 1 or 2 other equally correct, natural translations (other word order, synonyms). Do not give the German answer away. In "hint" give at most 3 German words or base forms the learner may not know (for example "(das Geschenk, schenken)"), or "" if none.');
+  o.push('- "translate": a natural Spanish sentence of 5 to 12 words in "prompt_es" that the learner must translate into German, written so the correct German needs the topic\'s grammar. In "answers" give the main German translation first and then every other equally correct, natural translation a learner could reasonably write, up to 4 in total (other word order, synonyms, and different structures with the same meaning, for example "um … zu + Infinitiv" and "für + Akkusativ" for a purpose, "weil" and "denn", "wenn" and "falls"). Do not give the German answer away. In "hint" give at most 3 German words or base forms the learner may not know (for example "(das Geschenk, schenken)"), or "" if none.');
   o.push('- "transform": a German sentence in "prompt_de" and, in "task_es", a clear Spanish instruction saying WHAT to change (for example: "Ponla en Perfekt.", "Sustituye el sustantivo por un pronombre.", "Une las dos frases con weil.", "Conviértela en pregunta directa.", "Cambia a pasiva."). Without task_es the exercise is useless, so ALWAYS write it. It describes the operation but never contains the resulting sentence. The learner writes the whole new sentence.');
   o.push('');
   o.push('RULES');
@@ -1579,6 +1579,7 @@ function exCheck(skip){
     it.state=j.ok?'ok':'bad'; it.note=j.note||''; it.shown = j.ok ? j.match : it.full;
   } else return;
   exAnswered();
+  if(!skip && it.state==='bad' && (it.type==='translate'||it.type==='transform') && String(it.given||'').trim().length>=4 && getKey()) exAppeal(it);
 }
 function exChoose(i){
   var it=EX.items[EX.idx]; if(!it || it.state) return;
@@ -1616,15 +1617,20 @@ async function exAppeal(it){
            : it.type==='translate' ? 'Spanish sentence to translate into German: '+it.prompt
            : 'Original sentence: '+it.prompt;
   var given = it.type==='gap' ? '"'+it.given+'" (full sentence: "'+it.prompt.replace('___', it.given)+'")' : '"'+it.given+'"';
-  var prompt=['A Spanish speaker learning German did this grammar exercise.',
+  var spanishRef = it.type==='translate';
+  var prompt=['A Spanish speaker learning German did this exercise. Judge their answer FAIRLY, as a good teacher would.',
     'Instruction: '+it.ins+(it.task?' — '+it.task:''), task,
-    'Expected answer: "'+expected+'"',
+    'Reference answer (only ONE of several possible correct answers): "'+expected+'"',
     "Learner's answer: "+given,
-    "Is the learner's answer also correct, natural German that does exactly what the instruction asks? Ignore the capital letter at the start and final punctuation.",
-    'Reply with ONLY one JSON object: {"correct": true or false, "note_es": "one short sentence in Spanish"}'].join('\n');
+    'Judge in two steps:',
+    '1) grammar_ok: is the learner\'s answer correct German (word order, cases, verb forms, spelling)? Ignore the capital letter at the start, final punctuation and a missing umlaut written as ae/oe/ue.',
+    '2) meaning_ok: '+(spanishRef ? 'does it convey the same meaning as the Spanish sentence? A different but equivalent structure counts as the same meaning (for example "um … zu gehen" and "für den Supermarkt" for a purpose, a synonym, another word order, a different tense that fits). It is NOT ok only if information is missing, added or changed.' : 'does it do what the instruction asks, with the same meaning as the original/reference? A different but equivalent structure or word order counts as ok.'),
+    'The answer is correct if grammar_ok AND meaning_ok are both true. Never mark it wrong because it differs from the reference answer, and never say it is grammatically correct while marking it wrong for style. If you mark it wrong, point to the real mistake.',
+    'Reply with ONLY one JSON object: {"grammar_ok": true or false, "meaning_ok": true or false, "correct": true or false, "note_es": "one short sentence in Spanish naming the exact mistake or confirming it is correct"}'].join('\n');
   try{
     var r=await aiJSON(prompt, 300);
     it.appealed=true;
+    if(r.grammar_ok===true && r.meaning_ok===true) r.correct=true;
     if(r.correct===true){ it.state='ok'; it.shown = it.type==='gap' ? it.prompt.replace('___', it.given) : it.given; it.note=String(r.note_es||'Tu respuesta también es correcta.'); P.exOk=(P.exOk||0)+1; save('profile'); }
     else it.note=String(r.note_es||'');
   }catch(e){ toast(errCopy(e).replace(/ Pulsa «Reintentar»[^.]*\./,'').replace(' y pulsa «Reintentar»','')); }
