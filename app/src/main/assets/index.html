@@ -1510,7 +1510,7 @@ function exLine(it,i){
   return i+'. [transform] '+it.prompt+' | task: '+(it.task||'')+' | accepted: '+it.answers.join(' / ');
 }
 /* Second, independent check by a strict teacher: drops exercises whose answer is wrong or ambiguous. If the check fails for any reason, nothing is dropped. */
-var GRAMMAR_FACTS='GERMAN FACTS YOU MUST RESPECT: (1) A pronominal adverb (da(r)- + preposition: darauf, damit, dafür, daran, davon, darüber, dazu, darin…) replaces a preposition + a THING, idea or situation: "Ich warte auf den Bus" -> "Ich warte darauf." is the correct standard answer; "auf ihn" for a thing is wrong. For PEOPLE use preposition + personal pronoun: "Ich warte auf meinen Bruder" -> "Ich warte auf ihn." (never "darauf" for a person). (2) With "um … zu" a purpose can also be expressed with "für + Akkusativ" or "damit"; these are equivalent ways to say the same thing.';
+var GRAMMAR_FACTS='GERMAN FACTS YOU MUST RESPECT: (1) A pronominal adverb (da(r)- + preposition: darauf, damit, dafür, daran, davon, darüber, dazu, darin…) replaces a preposition + a THING, idea or situation: "Ich warte auf den Bus" -> "Ich warte darauf." is the correct standard answer; "auf ihn" for a thing is wrong. For PEOPLE use preposition + personal pronoun: "Ich warte auf meinen Bruder" -> "Ich warte auf ihn." (never "darauf" for a person). (2) A gap in front of a noun is AMBIGUOUS when several determiners fit grammatically: the definite article, a possessive (mein-, dein-, sein-, ihr-, unser-), kein-, dies- … ("bei ___ Großmutter" accepts der, meiner, seiner, ihrer, unserer, keiner). Such a gap is only allowed if EVERY fitting word is listed in "answers"; otherwise rewrite the sentence so only one word fits (give the possessive or the article in the context and gap something else). (3) With "um … zu" a purpose can also be expressed with "für + Akkusativ" or "damit"; these are equivalent ways to say the same thing.';
 async function exVerify(items){
   try{
     var list=items.map(function(it,i){ return exLine(it,i+1); }).join('\n');
@@ -1585,7 +1585,7 @@ function exCheck(skip){
     it.state=j.ok?'ok':'bad'; it.note=j.note||''; it.shown = j.ok ? j.match : it.full;
   } else return;
   exAnswered();
-  if(!skip && it.state==='bad' && (it.type==='translate'||it.type==='transform') && String(it.given||'').trim().length>=4 && getKey()) exAppeal(it);
+  if(!skip && it.state==='bad' && (it.type==='translate'||it.type==='transform'||it.type==='gap') && String(it.given||'').trim().length>=(it.type==='gap'?2:4) && getKey()) exAppeal(it);
 }
 function exChoose(i){
   var it=EX.items[EX.idx]; if(!it || it.state) return;

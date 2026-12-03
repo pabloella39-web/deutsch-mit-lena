@@ -124,3 +124,7 @@ Nueva pestaña «Libro»: eliges el PDF del libro en tu tablet (queda guardado s
 - Puntos: serie de ejercicios con 85 % o más +1,5; con 50–85 % +0,6; por debajo −0,2. Tarjeta bien repasada +0,08 (máx. 1 punto al día); ejercicio correcto del libro +0,04 (máx. 1 por corrección). El chat y las palabras dominadas siguen igual.
 - En «Tu nivel» ves cuántos puntos te faltan para el siguiente nivel y cómo se suman.
 - Cada serie va de más fácil a más difícil (el último tercio da un paso más). Si ya estás en la mitad alta de tu nivel, ese último tercio es de nivel siguiente. Si has acertado mucho en las últimas series, la dificultad base sube también.
+
+## v32 – Huecos ambiguos
+- «Ich wohne seit einem Jahr bei ___ Großmutter» admite der, meiner, seiner… La app solo aceptaba una. Ahora, si fallas un hueco, Claude lo revisa solo y lo da por bueno si tu frase es correcta.
+- Al crear ejercicios se exige que un hueco ante un sustantivo solo tenga una respuesta posible, o que estén listadas todas las válidas.
