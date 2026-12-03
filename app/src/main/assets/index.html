@@ -1204,7 +1204,7 @@ window.__onBack = function(){
 function renderProgress(){
   var li=levelIdx(P.score), pr=levelProgress(P.score);
   var now=$('nowText'); now.replaceChildren(document.createTextNode('Estás en '), h('b',null,levelLabel(li)));
-  if(li<LEVELS.length-1) now.append(document.createTextNode(' · '+Math.round(pr*100)+' % hacia '+levelLabel(li+1)));
+  if(li<LEVELS.length-1){ now.append(document.createTextNode(' · '+Math.round(pr*100)+' % hacia '+levelLabel(li+1)+' · te faltan '+Math.max(1,Math.ceil(LEVELS[li+1].min-P.score))+' puntos')); now.append(h('small','note','Sumas puntos con: serie de ejercicios con 85 % o más de aciertos +1,5 · con 50–85 % +0,6 · mensaje perfecto en el chat +0,5 · palabra dominada +1 · ejercicio correcto del libro +0,04 · tarjeta bien repasada +0,08. Si fallas mucho en una serie, restas 0,2.')); }
   var lad=$('ladder'); lad.replaceChildren();
   LEVELS.forEach(function(L,k){ var r=h('div','rung'+(k===li?' cur':'')); var b=h('div','bar2'); var f=h('i'); f.style.width=(k<li?100:k===li?Math.round(pr*100):0)+'%'; b.append(f); r.append(b, h('small',null,L.key)); lad.append(r); });
   var rec=P.recent||[]; var acc = rec.length ? Math.round(100*rec.filter(function(q){ return q>=2; }).length/rec.length)+' %' : '—';
@@ -1422,6 +1422,9 @@ function exPrompt(q, part){
   var o=[];
   o.push('You write German grammar exercises for a native Spanish speaker from Spain who is learning German in a phone app.');
   o.push('Difficulty: level '+L.key+' ('+diff+'). At this level the learner handles: '+L.desc);
+  o.push('Make the set CLIMB gradually: order the items from easier to harder (about the first third at the learner\'s level, the middle a little more demanding, the last third a clear step harder: longer sentences, less frequent vocabulary, one extra structure such as a subordinate clause). Never repeat the same sentence pattern twice in a row.');
+  if(part && part.of>1) o.push('This is part '+((part.k||0)+1)+' of '+part.of+' of one exercise set: make part 1 the easiest and the last part the hardest.');
+  if(levelProgress(P.score)>=0.5 && LEVELS[levelIdx(P.score)+1]) o.push('The learner is already in the upper half of their level: make roughly the last third of the items typical of the NEXT level ('+LEVELS[levelIdx(P.score)+1].key+': '+LEVELS[levelIdx(P.score)+1].desc+').');
   o.push('Topic the learner asked for, in their own words: "'+String(q.topic||'').slice(0,200)+'"');
   o.push('The learner may also say HOW they want to practise inside that text (for example "translate sentences from Spanish to German", "only gaps", "with zu and other particles"). Follow it: it overrides the default mix of types. The text can name several grammar points or cases at once; cover all of them, spread across the exercises, and make each exercise need one of them.');
   if(q.spec) o.push('CLASS MATERIAL the learner studied in their German course (stick to it; it is the content to practise, you may add similar everyday sentences): '+q.spec);
@@ -1522,7 +1525,8 @@ async function startExercises(q){
   closeSheets(); stopSpeaking();
   var req={topic:String(q.topic||'').trim()||'Gramática', offset:Math.max(-2,Math.min(2,q.offset||0)), mistakes:q.mistakes||null, avoid:q.avoid||[], count:q.count||(q.topic===DAILY_TOPIC?6:q.topic===QUICK_TOPIC?2:q.topic===MIX_TOPIC?10:q.topic===CLASSNOW_TOPIC?8:0)||EX.count||10, only:q.only!==undefined ? q.only : exKind};
   if(isMixTopic(req.topic)){ req.mixAll=true; q.spec=null; }
-  if(q.offset===undefined){ var lastG=(P.grammar||[]).filter(function(g){ return g.topic===req.topic && g.n; }).pop(); if(lastG){ var rt=lastG.ok/lastG.n; req.offset = rt>=0.85 ? 1 : rt<0.5 ? -1 : 0; } }
+  if(q.offset===undefined){ var lastG=(P.grammar||[]).filter(function(g){ return g.topic===req.topic && g.n; }).pop(); if(lastG){ var rt=lastG.ok/lastG.n; req.offset = rt>=0.85 ? 1 : rt<0.5 ? -1 : 0; }
+    else { var rg=(P.grammar||[]).filter(function(g){ return g.n>=3; }).slice(-3); if(rg.length){ var ra=rg.reduce(function(a,g){ return a+g.ok/g.n; },0)/rg.length; req.offset = ra>=0.85 ? 1 : ra<0.5 ? -1 : 0; } } }
   if(req.mixAll || (P.seenEx&&P.seenEx.length)) req.avoid=(req.avoid||[]).concat((P.seenEx||[]).slice(-30));
   if(req.topic===CLASSNOW_TOPIC && !q.spec && P.classNotes) q.spec='The learner just had these topics in their German class and wants to practise exactly them (stay close to what they mention, add similar everyday sentences): '+P.classNotes;
   var cs=req.mixAll?null:(classSpec(req.topic)||pathSpecObj(req.topic)); if(q.spec||cs){ req.spec=q.spec||cs.spec; if(cs&&cs.only&&q.only===undefined) req.only=cs.only; }
@@ -1601,7 +1605,7 @@ function exFinish(){
   if(EX.topic===DAILY_TOPIC){ P.daily=P.daily||{}; P.daily.ex=dayStr(); }
   logAct('ex',n); logAct('ok',ok);
   P.seenEx=(P.seenEx||[]).concat(EX.items.map(function(it){ return it.full; }).filter(Boolean)).slice(-120);
-  if(n>=3){ var rt2=ok/n; P.score=Math.max(20,Math.min(100,(P.score||32)+(rt2>=0.85?0.8:rt2<0.5?-0.5:0.2))); }
+  if(n>=3){ var rt2=ok/n; P.score=Math.max(20,Math.min(100,(P.score||32)+(rt2>=0.85?1.5:rt2<0.5?-0.2:0.6))); }
   var pp=pathByTitle(EX.topic);
   if(pp && n>0 && !pathState().done[pp.id]){
     if(ok/n>=0.7){ pathState().done[pp.id]=true; setTimeout(function(){ toast('¡Tema dominado: '+pp.t+'!'); },400); }
@@ -2489,6 +2493,7 @@ function srsRate(w, r){
   if(r===0){ b=0; w.due=addDays(1); }
   else { if(r===2) b=Math.min(SRS_DAYS.length-1,b+1); w.due=addDays(SRS_DAYS[b]); }
   w.box=b; w.lastRev=dayStr();
+  if(r===2){ var td=dayStr(); P.srsPts=(P.srsPts&&P.srsPts.d===td)?P.srsPts:{d:td,p:0}; if(P.srsPts.p<1){ P.srsPts.p+=0.08; P.score=Math.min(100,(P.score||32)+0.08); } }
 }
 function addClassWords(){
   var n=0; CLASS_WORDS.forEach(function(c){
@@ -3057,6 +3062,7 @@ async function bookCheck(){
       }
     });
     st.r={res:out, ok:ok, tot:tot, t:Date.now()}; bookSave();
+    if(ok){ P.score=Math.min(100,(P.score||32)+Math.min(1,ok*0.04)); }
     if(tot){ updateStreak(); P.exDone=(P.exDone||0)+tot; P.exOk=(P.exOk||0)+ok; save('profile'); }
     B.msg = tot ? 'Corregido: '+ok+' de '+tot+' bien.' : 'No pude corregir nada con seguridad en esta página.';
   }catch(e){ B.msg = e&&e.code ? errCopy(e) : 'No pude corregir. Inténtalo otra vez.'; }

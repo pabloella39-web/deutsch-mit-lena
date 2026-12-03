@@ -119,3 +119,8 @@ Nueva pestaña «Libro»: eliges el PDF del libro en tu tablet (queda guardado s
 ## v30 – Pronombres con preposición
 - «Ich warte auf den Bus» → «Ich warte darauf» es la respuesta correcta (da(r)- para cosas; «auf ihn» solo para personas). La app lo daba por malo; ahora la regla va incluida al crear, verificar y revisar los ejercicios.
 - La segunda revisión (cuando tu frase no coincide con la lista) usa un modelo más fuerte (Sonnet) para equivocarse menos.
+
+## v31 – Subir de nivel más justo y ejercicios que van subiendo
+- Puntos: serie de ejercicios con 85 % o más +1,5; con 50–85 % +0,6; por debajo −0,2. Tarjeta bien repasada +0,08 (máx. 1 punto al día); ejercicio correcto del libro +0,04 (máx. 1 por corrección). El chat y las palabras dominadas siguen igual.
+- En «Tu nivel» ves cuántos puntos te faltan para el siguiente nivel y cómo se suman.
+- Cada serie va de más fácil a más difícil (el último tercio da un paso más). Si ya estás en la mitad alta de tu nivel, ese último tercio es de nivel siguiente. Si has acertado mucho en las últimas series, la dificultad base sube también.
