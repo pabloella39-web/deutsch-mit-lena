@@ -128,3 +128,8 @@ Nueva pestaña «Libro»: eliges el PDF del libro en tu tablet (queda guardado s
 ## v32 – Huecos ambiguos
 - «Ich wohne seit einem Jahr bei ___ Großmutter» admite der, meiner, seiner… La app solo aceptaba una. Ahora, si fallas un hueco, Claude lo revisa solo y lo da por bueno si tu frase es correcta.
 - Al crear ejercicios se exige que un hueco ante un sustantivo solo tenga una respuesta posible, o que estén listadas todas las válidas.
+
+## v33 – Soluciones erróneas y ejercicios mal planteados
+- Los ejercicios se verifican con Sonnet: resuelve cada uno antes de compararlo con la solución, y se descarta el que no coincide o pide algo imposible (por ejemplo un caso que no aparece en las frases).
+- Regla nueva de oraciones de relativo: el pronombre toma el género del sustantivo y el caso de su función dentro de la oración de relativo; el verbo va al final.
+- Si fallas y Claude detecta que la solución que mostraba la app era incorrecta, la sustituye por la correcta. Si el ejercicio estaba mal planteado, no cuenta (ni suma ni resta).
