@@ -115,3 +115,7 @@ Nueva pestaña «Libro»: eliges el PDF del libro en tu tablet (queda guardado s
 - Traducir y transformar: si tu frase no coincide con la lista de respuestas, la app la revisa sola con Claude (sin pulsar nada) y la da por buena si está bien escrita y significa lo mismo, aunque use otra estructura (por ejemplo «um … zu gehen» en vez de «für den Supermarkt»).
 - La revisión juzga en dos pasos (gramática y significado) y no puede decir «es correcta» y a la vez marcarla mal.
 - Al crear ejercicios de traducir, se pide a Claude que incluya hasta 4 traducciones correctas distintas.
+
+## v30 – Pronombres con preposición
+- «Ich warte auf den Bus» → «Ich warte darauf» es la respuesta correcta (da(r)- para cosas; «auf ihn» solo para personas). La app lo daba por malo; ahora la regla va incluida al crear, verificar y revisar los ejercicios.
+- La segunda revisión (cuando tu frase no coincide con la lista) usa un modelo más fuerte (Sonnet) para equivocarse menos.

@@ -823,8 +823,8 @@ function repairJSON(t){
   var out=t.slice(a,best); for(var k=bestStack.length-1;k>=0;k--) out+=bestStack[k]==='{'?'}':']';
   try{ return JSON.parse(out); }catch(e){ return null; }
 }
-async function aiJSON(prompt, maxTokens){
-  var r=await claudeText(prompt, {maxTokens:maxTokens||1200});
+async function aiJSON(prompt, maxTokens, opts){
+  var r=await claudeText(prompt, {maxTokens:maxTokens||1200, model:opts&&opts.model});
   var j=parseLoose(r.text);
   if(!j && r.stop==='max_tokens') j=repairJSON(r.text);
   if(Array.isArray(j) && j[0] && typeof j[0]==='object') j=j[0];
@@ -1443,6 +1443,7 @@ function exPrompt(q, part){
   o.push('');
   o.push('RULES');
   o.push('- For "gap" and "choice", the sentence is written out in full except for the blank ___. Replacing ___ with the answer must give exactly "full_de". The sentence must contain NO brackets and NO clues; clues such as the base form go only in "hint".');
+  o.push('- '+GRAMMAR_FACTS);
   o.push('- "hint" must NEVER contain the answer or any word of it, not even partly. For topics about choosing a form (da(r)- words, prepositions, articles, cases) use "" as the hint, or give only the verb or noun in its base form.');
   o.push('- Every exercise must make the learner DECIDE or PRODUCE something about the topic, never copy a word the instruction already gives. "instruction_es" must be generic ("Completa la frase.", "Elige la opción correcta.", "Escribe el verbo en la forma correcta.") and must NEVER contain, quote or name the answer or the specific word to write.');
   o.push('- For "gap", the blank is the whole form the learner has to produce (1 to 3 words), for example the verb in the right form with everything it needs: "zu kommen", "aufzustehen", "dem", "gegangen". Never make the blank a single word that the topic name already is (for a topic about "zu", the answer is the whole infinitive form such as "zu kommen", not just "zu").');
@@ -1506,10 +1507,11 @@ function exLine(it,i){
   return i+'. [transform] '+it.prompt+' | task: '+(it.task||'')+' | accepted: '+it.answers.join(' / ');
 }
 /* Second, independent check by a strict teacher: drops exercises whose answer is wrong or ambiguous. If the check fails for any reason, nothing is dropped. */
+var GRAMMAR_FACTS='GERMAN FACTS YOU MUST RESPECT: (1) A pronominal adverb (da(r)- + preposition: darauf, damit, dafür, daran, davon, darüber, dazu, darin…) replaces a preposition + a THING, idea or situation: "Ich warte auf den Bus" -> "Ich warte darauf." is the correct standard answer; "auf ihn" for a thing is wrong. For PEOPLE use preposition + personal pronoun: "Ich warte auf meinen Bruder" -> "Ich warte auf ihn." (never "darauf" for a person). (2) With "um … zu" a purpose can also be expressed with "für + Akkusativ" or "damit"; these are equivalent ways to say the same thing.';
 async function exVerify(items){
   try{
     var list=items.map(function(it,i){ return exLine(it,i+1); }).join('\n');
-    var j=await aiJSON('You are a strict German teacher checking exercises written for learners. For each numbered item decide if it is FAULTY. An item is faulty if: the German is ungrammatical or unnatural; a marked or accepted answer is wrong; another answer that is NOT in the accepted list would also be fully correct (ambiguous gap or choice); two options of a choice are both correct; or the hint or sentence already contains the answer. Be strict about real mistakes, but do not flag style preferences.\nItems:\n'+list+'\nReturn ONLY this JSON: {"faulty":[numbers of faulty items, empty if none]}', 500);
+    var j=await aiJSON('You are a strict German teacher checking exercises written for learners. For each numbered item decide if it is FAULTY. An item is faulty if: the German is ungrammatical or unnatural; a marked or accepted answer is wrong; another answer that is NOT in the accepted list would also be fully correct (ambiguous gap or choice); two options of a choice are both correct; or the hint or sentence already contains the answer. Be strict about real mistakes, but do not flag style preferences. '+GRAMMAR_FACTS+'\nItems:\n'+list+'\nReturn ONLY this JSON: {"faulty":[numbers of faulty items, empty if none]}', 500);
     var bad=(Array.isArray(j.faulty)?j.faulty:[]).map(Number).filter(function(n){ return n>=1&&n<=items.length; });
     var keep=items.filter(function(_,i){ return bad.indexOf(i+1)<0; });
     return keep.length>=3 ? keep : items;
@@ -1625,10 +1627,11 @@ async function exAppeal(it){
     'Judge in two steps:',
     '1) grammar_ok: is the learner\'s answer correct German (word order, cases, verb forms, spelling)? Ignore the capital letter at the start, final punctuation and a missing umlaut written as ae/oe/ue.',
     '2) meaning_ok: '+(spanishRef ? 'does it convey the same meaning as the Spanish sentence? A different but equivalent structure counts as the same meaning (for example "um … zu gehen" and "für den Supermarkt" for a purpose, a synonym, another word order, a different tense that fits). It is NOT ok only if information is missing, added or changed.' : 'does it do what the instruction asks, with the same meaning as the original/reference? A different but equivalent structure or word order counts as ok.'),
+    GRAMMAR_FACTS,
     'The answer is correct if grammar_ok AND meaning_ok are both true. Never mark it wrong because it differs from the reference answer, and never say it is grammatically correct while marking it wrong for style. If you mark it wrong, point to the real mistake.',
     'Reply with ONLY one JSON object: {"grammar_ok": true or false, "meaning_ok": true or false, "correct": true or false, "note_es": "one short sentence in Spanish naming the exact mistake or confirming it is correct"}'].join('\n');
   try{
-    var r=await aiJSON(prompt, 300);
+    var r=await aiJSON(prompt, 300, {model:'claude-sonnet-5-5'});
     it.appealed=true;
     if(r.grammar_ok===true && r.meaning_ok===true) r.correct=true;
     if(r.correct===true){ it.state='ok'; it.shown = it.type==='gap' ? it.prompt.replace('___', it.given) : it.given; it.note=String(r.note_es||'Tu respuesta también es correcta.'); P.exOk=(P.exOk||0)+1; save('profile'); }
