@@ -133,3 +133,8 @@ Nueva pestaña «Libro»: eliges el PDF del libro en tu tablet (queda guardado s
 - Los ejercicios se verifican con Sonnet: resuelve cada uno antes de compararlo con la solución, y se descarta el que no coincide o pide algo imposible (por ejemplo un caso que no aparece en las frases).
 - Regla nueva de oraciones de relativo: el pronombre toma el género del sustantivo y el caso de su función dentro de la oración de relativo; el verbo va al final.
 - Si fallas y Claude detecta que la solución que mostraba la app era incorrecta, la sustituye por la correcta. Si el ejercicio estaba mal planteado, no cuenta (ni suma ni resta).
+
+## v34 – Leer y Verbos
+- **Leer**: la IA (Sonnet) escribe un texto un escalón por encima de tu nivel con 9 preguntas: test, verdadero/falso, hueco de verbo, preguntas abiertas y una redacción. Las abiertas se corrigen con IA; el resto, en local. Vocabulario del texto guardable en el repaso.
+- **Verbos**: tablas de verbos fuertes y mixtos (137) con huecos: infinitivo, Präteritum, Partizip II, haben/sein, presente y español; también «Perfekt completo» y «del español al alemán». Sin gastar saldo; recuerda tus fallos.
+- Barra de pestañas desplazable. Contenido de clase nuevo (Perfekt, Präteritum vs. Perfekt, vocabulario de literatura).

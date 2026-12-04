@@ -290,8 +290,8 @@ a{color:var(--blue-ink)}
 .q-clear{align-self:center}
 
 /* Mode tabs: conversation | grammar exercises */
-.tabs{flex:none;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:6px 4px 8px;background:var(--sheet);border-bottom:1px solid var(--line)}
-.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;border-radius:10px;border:1px solid transparent;background:none;font-weight:700;font-size:.72rem;white-space:nowrap;min-width:0;color:var(--muted);cursor:pointer}
+.tabs{flex:none;display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:2px;padding:6px 4px 8px;background:var(--sheet);border-bottom:1px solid var(--line)}
+.tabs button{flex:1 0 auto;min-width:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;border-radius:10px;border:1px solid transparent;background:none;font-weight:700;font-size:.72rem;white-space:nowrap;min-width:0;color:var(--muted);cursor:pointer}
 .tabs button svg{flex:none}
 @media (max-width:520px){.tabs button{font-size:.63rem}}
 .tabs button[aria-selected="true"]{background:var(--blue-soft);color:var(--blue-ink)}
@@ -390,6 +390,7 @@ textarea.ans-input{resize:none}
 .exbar .link{flex:none;padding-left:4px;padding-right:4px}
 .bar-note{flex:1;text-align:right;font-size:.85rem;color:var(--muted)}
 
+.score b{white-space:nowrap}
 .score{display:flex;align-items:baseline;gap:10px;margin-top:-6px}
 .score b{font-family:var(--f-de);font-size:3.2rem;line-height:1;font-variant-numeric:tabular-nums;color:var(--blue-ink)}
 .score span{color:var(--muted)}
@@ -432,6 +433,26 @@ textarea.ans-input{resize:none}
 .bk-fs .exwrap{max-width:none}
 .bk-tool{position:sticky;top:-6px;z-index:6;background:var(--paper);padding:6px 0 2px}
 .bk-lib{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.vb-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.vb{border-collapse:collapse;width:100%;font-size:.9rem}
+table.vb th{text-align:left;font-size:.72rem;color:var(--muted);padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.vb td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top;min-width:92px}
+.vb-s{color:var(--muted)}
+.vb-in{width:100%;min-width:84px;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:16px;background:var(--paper);color:var(--ink);box-sizing:border-box}
+.vb-hid.ok .vb-in{border-color:var(--green,#2e7d32)}.vb-hid.bad .vb-in{border-color:var(--red)}
+.vb-fix{font-size:.8rem;color:var(--red);margin-top:3px}
+.vb-aux{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);font-size:.9rem;cursor:pointer;margin:0 4px 4px 0}
+.vb-aux.sel{background:var(--blue-soft);border-color:var(--blue-ink);font-weight:700}
+.vb-mode{display:flex;flex-direction:column;gap:3px;text-align:left;width:100%;padding:12px 14px;margin:0 0 8px;border-radius:12px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer;font-size:.9rem}
+.vb-mode span{color:var(--muted);font-size:.82rem}
+.lt-p{margin:0 0 .8em;line-height:1.6;font-family:var(--f-de);font-size:1.02rem}
+.lt-t{font-size:1.2rem;margin:0 0 10px}
+.lt-gl{margin:8px 0;padding-left:18px;line-height:1.5}
+.lt-qt{margin:0 0 8px;font-family:var(--f-de)}
+.lt-o{display:block;width:100%;text-align:left}
+.lt-o.ok{border-color:#2e7d32;background:rgba(46,125,50,.14)}.lt-o.bad{border-color:var(--red)}
+.lt-ta{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:16px;font-family:var(--f-de);background:var(--paper);color:var(--ink);resize:vertical}
+.lt-fb{margin:8px 0 0;font-size:.88rem;line-height:1.4}.lt-fb.ok{color:#2e7d32}.lt-fb.bad{color:var(--red)}
 .bk-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
 .bk-bar .btn{padding:8px 14px}
 .bk-sp{flex:1}
@@ -483,6 +504,8 @@ textarea.ans-input{resize:none}
     <button type="button" role="tab" id="tab-q" aria-selected="false" aria-controls="qView"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Consultas</button>
     <button type="button" role="tab" id="tab-w" aria-selected="false" aria-controls="wView"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Escribir</button>
     <button type="button" role="tab" id="tab-b" aria-selected="false" aria-controls="bView"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></svg>Libro</button>
+    <button type="button" role="tab" id="tab-v" aria-selected="false" aria-controls="vView"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Verbos</button>
+    <button type="button" role="tab" id="tab-l" aria-selected="false" aria-controls="lView"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>Leer</button>
   </nav>
 
   <div class="topicbar" id="topicbar" hidden>
@@ -562,6 +585,8 @@ textarea.ans-input{resize:none}
   <main class="exview" id="qView" hidden></main>
   <main class="exview" id="wView" hidden></main>
   <main class="exview" id="bView" hidden></main>
+  <main class="exview" id="vView" hidden></main>
+  <main class="exview" id="lView" hidden></main>
   <main class="exview" id="rView" hidden></main>
 </div>
 
@@ -1476,15 +1501,15 @@ function exPrompt(q, part){
 
 /* ---------- Exercises: flow ---------- */
 function setMode(m){
-  mode = (m==='ex'||m==='q'||m==='w'||m==='r'||m==='b') ? m : 'chat'; kvSet('lena.mode', mode);
-  var ids={chat:'tab-chat', r:'tab-r', ex:'tab-ex', q:'tab-q', w:'tab-w', b:'tab-b'};
+  mode = (m==='ex'||m==='q'||m==='w'||m==='r'||m==='b'||m==='v'||m==='l') ? m : 'chat'; kvSet('lena.mode', mode);
+  var ids={chat:'tab-chat', r:'tab-r', ex:'tab-ex', q:'tab-q', w:'tab-w', b:'tab-b', v:'tab-v', l:'tab-l'};
   Object.keys(ids).forEach(function(k){ $(ids[k]).setAttribute('aria-selected', String(k===mode)); });
   var ch=mode==='chat';
-  $('chat').hidden=!ch; $('composer').hidden=!ch; $('exView').hidden=mode!=='ex'; $('qView').hidden=mode!=='q'; $('wView').hidden=mode!=='w'; $('rView').hidden=mode!=='r'; $('bView').hidden=mode!=='b';
+  $('chat').hidden=!ch; $('composer').hidden=!ch; $('exView').hidden=mode!=='ex'; $('qView').hidden=mode!=='q'; $('wView').hidden=mode!=='w'; $('rView').hidden=mode!=='r'; $('bView').hidden=mode!=='b'; $('vView').hidden=mode!=='v'; $('lView').hidden=mode!=='l';
   renderChat();
   if(ch){ $('exBar').hidden=true; scrollDown(true); return; }
   stopSpeaking();
-  if(mode==='ex') renderEx(); else { $('exBar').hidden=true; if(mode==='q') renderQ(); else if(mode==='r') renderR(); else if(mode==='b') renderBook(); else renderW(); }
+  if(mode==='ex') renderEx(); else { $('exBar').hidden=true; if(mode==='q') renderQ(); else if(mode==='r') renderR(); else if(mode==='b') renderBook(); else if(mode==='v') renderVerbs(); else if(mode==='l') renderLeer(); else renderW(); }
 }
 async function exBatch(req, part){
   var last=null;
@@ -1938,6 +1963,8 @@ $('tab-ex').addEventListener('click',function(){ setMode('ex'); });
 $('tab-q').addEventListener('click',function(){ setMode('q'); });
 $('tab-w').addEventListener('click',function(){ setMode('w'); });
 $('tab-b').addEventListener('click',function(){ setMode('b'); });
+$('tab-v').addEventListener('click',function(){ setMode('v'); });
+$('tab-l').addEventListener('click',function(){ setMode('l'); });
 $('form').addEventListener('submit',function(e){ e.preventDefault(); send(); });
 $('input').addEventListener('input',function(){ autoGrow(); updateComposer(); });
 $('input').addEventListener('keydown',function(e){ if(e.key==='Enter' && !e.shiftKey && !e.isComposing && !NATIVE){ e.preventDefault(); send(); } });
@@ -2892,6 +2919,13 @@ async function topUpWords(manual){
   topping=false; return added;
 }
 /* ---------- Clase del 13 de noviembre ---------- */
+
+CLASS_TOPICS.push(
+ {t:'Perfekt: haben o sein', spec:'Perfekt = haben/sein (conjugated, position 2) + Partizip II (end of clause). Most verbs use haben. Use sein with verbs of movement from A to B (gehen, fahren, kommen, laufen, fliegen, reisen) and change of state (aufwachen, einschlafen, sterben, werden, wachsen), plus sein, bleiben, passieren, geschehen, begegnen. Regular participle ge-…-t (gemacht), strong ge-…-en (gesehen, gegangen), separable prefix verbs ge between prefix and stem (aufgestanden, eingekauft), inseparable prefix verbs and -ieren verbs without ge- (besucht, verstanden, telefoniert).'},
+ {t:'Perfekt vs. Präteritum', spec:'Perfekt is used in spoken language and informal writing; Präteritum in written narration (texts, stories, news). Sein, haben and modal verbs (war, hatte, konnte, wollte, musste) are used in Präteritum even when speaking. Strong verbs change the stem (gehen-ging-gegangen); weak verbs add -te (machen-machte-gemacht); mixed verbs change stem and add -te (denken-dachte-gedacht, bringen-brachte-gebracht, kennen-kannte-gekannt, wissen-wusste-gewusst).'}
+);
+CLASS_WORDS=CLASS_WORDS.concat([{"de":"die Literatur","es":"la literatura","ex":"Ist das Literatur oder nur ein Text?","x":"¿Es literatura o solo un texto?"},{"de":"der Roman, -e","es":"la novela","ex":"Sie hat den Roman an einem Wochenende gelesen.","x":"Leyó la novela en un fin de semana."},{"de":"das Gedicht, -e","es":"el poema","ex":"Wir haben ein Gedicht auswendig gelernt.","x":"Aprendimos un poema de memoria."},{"de":"der Autor, -en / die Autorin, -nen","es":"el autor / la autora","ex":"Die Autorin ist in Wien geboren.","x":"La autora nació en Viena."},{"de":"der Leser, - / die Leserin, -nen","es":"el lector / la lectora","ex":"Der Leser versteht die Geschichte sofort.","x":"El lector entiende la historia enseguida."},{"de":"die Geschichte, -n","es":"la historia, el cuento","ex":"Er hat uns eine lustige Geschichte erzählt.","x":"Nos contó una historia divertida."},{"de":"erzählen","es":"contar, narrar","ex":"Meine Oma erzählt gern von früher.","x":"A mi abuela le gusta contar cosas del pasado."},{"de":"vergleichen","es":"comparar","ex":"Er hat die beiden Texte miteinander verglichen.","x":"Comparó los dos textos entre sí."},{"de":"der Inhalt, -e","es":"el contenido","ex":"Kannst du den Inhalt kurz zusammenfassen?","x":"¿Puedes resumir el contenido brevemente?"},{"de":"zusammenfassen","es":"resumir","ex":"Sie hat den Text in drei Sätzen zusammengefasst.","x":"Resumió el texto en tres frases."},{"de":"der Satz, ¨e","es":"la frase, la oración","ex":"Dieser Satz ist zu lang.","x":"Esta frase es demasiado larga."},{"de":"die Prüfung, -en","es":"el examen","ex":"Ich habe die Prüfung bestanden.","x":"Aprobé el examen."},{"de":"bestehen","es":"aprobar, consistir","ex":"Er hat den Test nicht bestanden.","x":"No aprobó el test."},{"de":"die Frage, -n","es":"la pregunta","ex":"Beantworte bitte die Fragen zum Text.","x":"Responde por favor las preguntas sobre el texto."},{"de":"beantworten","es":"responder (a una pregunta)","ex":"Sie hat jede Frage richtig beantwortet.","x":"Respondió bien cada pregunta."},{"de":"ankreuzen","es":"marcar con una cruz","ex":"Kreuzen Sie die richtige Lösung an.","x":"Marque la solución correcta."}]);
+CLASS_SENT=CLASS_SENT.concat([{"de":"Gestern bin ich früh aufgestanden und zur Arbeit gefahren."},{"de":"Er ist nach Berlin geflogen und hat dort einen Freund getroffen."},{"de":"Als Kind las ich jeden Abend ein Buch."},{"de":"Wir sind lange spazieren gegangen, weil das Wetter so schön war."},{"de":"Sie hat den Roman gelesen, aber sie hat ihn nicht verstanden."}]);
 CLASS_WORDS=CLASS_WORDS.concat([{"de":"beginnen mit + Dat","es":"empezar con / por","ex":"Wir fangen pünktlich mit dem Unterricht an.","x":"Empezamos la clase puntuales."},{"de":"sich bedanken bei + Dat","es":"dar las gracias a (persona)","ex":"Ich möchte mich bei Ihnen für die Einladung bedanken.","x":"Quiero darle las gracias por la invitación."},{"de":"sich bewerben um + Akk / bei + Dat","es":"solicitar (puesto) / en (empresa)","ex":"Sie bewirbt sich bei einer Bank um eine Stelle.","x":"Solicita un puesto en un banco."},{"de":"sich entschuldigen bei + Dat","es":"disculparse ante (persona)","ex":"Er hat sich bei seinem Kollegen entschuldigt.","x":"Se ha disculpado ante su compañero."},{"de":"erzählen von + Dat","es":"contar sobre / de","ex":"Opa erzählt oft von seiner Kindheit.","x":"El abuelo cuenta a menudo cosas de su infancia."},{"de":"gratulieren zu + Dat","es":"felicitar por","ex":"Wir gratulieren dir herzlich zur bestandenen Prüfung!","x":"¡Te felicitamos de corazón por aprobar el examen!"},{"de":"passen zu + Dat","es":"combinar / ir bien con","ex":"Die blauen Schuhe passen gut zu deinem Kleid.","x":"Los zapatos azules combinan bien con tu vestido."},{"de":"reden mit + Dat","es":"hablar con (persona)","ex":"Ich muss dringend mit dem Chef reden.","x":"Tengo que hablar urgentemente con el jefe."},{"de":"sich streiten mit + Dat (über + Akk)","es":"discutir con (persona) (por algo)","ex":"Sie streitet sich selten mit ihrer Schwester.","x":"Rara vez discute con su hermana."},{"de":"telefonieren mit + Dat","es":"hablar por teléfono con","ex":"Gestern habe ich eine Stunde mit meiner Mutter telefoniert.","x":"Ayer hablé una hora por teléfono con mi madre."},{"de":"sich treffen mit + Dat","es":"quedar / reunirse con","ex":"Heute Abend treffe ich mich mit meinen Freunden.","x":"Esta noche quedo con mis amigos."},{"de":"sich unterhalten mit + Dat","es":"conversar con","ex":"Ich habe mich lange mit dem Nachbarn unterhalten.","x":"Estuve conversando mucho rato con el vecino."},{"de":"sich verabschieden von + Dat","es":"despedirse de","ex":"Wir müssen uns jetzt leider von euch verabschieden.","x":"Ahora, por desgracia, tenemos que despedirnos de vosotros."},{"de":"zweifeln an + Dat","es":"dudar de","ex":"Niemand zweifelt an seiner Ehrlichkeit.","x":"Nadie duda de su honradez."},{"de":"sich kümmern um + Akk","es":"ocuparse de, cuidar de","ex":"Wer kümmert sich eigentlich um die Blumen, wenn ihr im Urlaub seid?","x":"¿Quién se ocupa de las flores cuando estáis de vacaciones?"},{"de":"sich verlassen auf + Akk","es":"fiarse de, contar con","ex":"Du kannst dich in jeder Situation auf deinen besten Freund verlassen.","x":"Puedes contar con tu mejor amigo en cualquier situación."},{"de":"es geht um + Akk","es":"se trata de","ex":"In dem neuen Roman geht es um eine Familie, die nach Kanada auswandert.","x":"La nueva novela trata de una familia que emigra a Canadá."},{"de":"gern","es":"con gusto / me gusta (+ verbo)","ex":"Ich diskutiere gern über Politik.","x":"Me gusta discutir de política."},{"de":"lieber","es":"preferir (adverbio)","ex":"Ich trinke lieber Tee als Kaffee.","x":"Prefiero el té al café."},{"de":"am liebsten","es":"lo que más me gusta","ex":"Am liebsten esse ich Pizza.","x":"Lo que más me gusta comer es pizza."},{"de":"mögen + Akk","es":"querer, apreciar, caer bien","ex":"Wir mögen deinen neuen Kollegen.","x":"Nos cae bien tu nuevo compañero."},{"de":"gefallen + Dat","es":"gustar (impresión)","ex":"Der Film hat mir sehr gut gefallen.","x":"La película me gustó mucho."},{"de":"schmecken + Dat","es":"gustar (sabor de comida)","ex":"Die Suppe schmeckt den Kindern nicht.","x":"La sopa no le gusta a los niños."},{"de":"sympathisch","es":"simpático","ex":"Ich finde den neuen Nachbarn sehr sympathisch.","x":"Encuentro muy simpático al nuevo vecino."},{"de":"beeindruckend","es":"impresionante","ex":"Die Architektur ist beeindruckend.","x":"La arquitectura es impresionante."},{"de":"die Atmosphäre","es":"el ambiente","ex":"Die Atmosphäre in der Stadt gefällt mir.","x":"Me gusta el ambiente de la ciudad."},{"de":"endlich","es":"por fin","ex":"Wann fängst du endlich an?","x":"¿Cuándo empiezas por fin?"},{"de":"die Verspätung","es":"el retraso","ex":"Er hat sich für die Verspätung entschuldigt.","x":"Se ha disculpado por el retraso."},{"de":"die Unterstützung","es":"el apoyo","ex":"Vielen Dank für Ihre freundliche Unterstützung!","x":"¡Muchas gracias por su amable apoyo!"},{"de":"der Ausbildungsplatz","es":"el puesto de formación","ex":"Meine Schwester bewirbt sich um einen Ausbildungsplatz.","x":"Mi hermana solicita una plaza de formación."},{"de":"die Wettervorhersage","es":"la previsión del tiempo","ex":"Es hängt von der Wettervorhersage ab.","x":"Depende de la previsión del tiempo."},{"de":"der Straßenverkehr","es":"el tráfico","ex":"Konzentrieren Sie sich auf den Straßenverkehr!","x":"¡Concéntrese en el tráfico!"},{"de":"auswandern","es":"emigrar","ex":"Die Familie wandert nach Kanada aus.","x":"La familia emigra a Canadá."},{"de":"überhaupt nicht","es":"en absoluto","ex":"Ich interessiere mich überhaupt nicht dafür.","x":"No me interesa en absoluto."}]);
 CLASS_SENT=CLASS_SENT.concat([{"de":"Ich denke oft an die schönen Sommerferien in Spanien."},{"de":"Gestern habe ich lange mit einem alten Schulfreund telefoniert."},{"de":"Nehmen Sie dieses Jahr auch an dem internationalen Kongress teil?"},{"de":"Mein Vater hat sich sehr über den unhöflichen Verkäufer geärgert."},{"de":"Wir möchten uns herzlich bei den Gastgebern für den tollen Abend bedanken."},{"de":"Du musst dich erst an die neue Arbeitsumgebung gewöhnen."},{"de":"Der Tourist fragte den Polizisten nach der nächsten U-Bahn-Station."},{"de":"Ich habe mich nach langem Überlegen für das blaue Jackett entschieden."},{"de":"In unserer Besprechung haben wir ausführlich über den neuen Projektplan gesprochen."},{"de":"Viele junge Leute träumen von einer eigenen Wohnung im Stadtzentrum."},{"de":"Du kannst dich in jeder Situation auf deinen besten Freund verlassen."},{"de":"Leider musste sich Maria schon früh von der Party verabschieden."},{"de":"Mein Bruder beschäftigt sich in seiner Freizeit gern mit der modernen Kunst."},{"de":"Ich möchte dich gern zu einer kleinen Feier am Samstag einladen."},{"de":"Zweifelst du wirklich an der Wahrheit seiner Geschichte?"},{"de":"Hast du schon an die E-Mail gedacht? – Nein, ich habe leider noch nicht daran gedacht."},{"de":"Wartest du auf deinen Bruder? – Ja, ich warte schon zehn Minuten auf ihn."},{"de":"Freust du dich auf den Urlaub? – Ja, ich freue mich wahnsinnig darauf!"},{"de":"Hast du dich bei deiner Lehrerin bedankt? – Ja, ich habe mich schon bei ihr bedankt."},{"de":"Interessierst du dich für Fußball? – Nein, dafür interessiere ich mich überhaupt nicht."},{"de":"Sprichst du oft mit deinen Nachbarn? – Ja, ich unterhalte mich sehr gern mit ihnen."},{"de":"Ärgerst du dich über das schlechte Wetter? – Ach, darüber ärgere ich mich nicht mehr."},{"de":"Kann ich mich auf dich verlassen? – Natürlich kannst du dich auf mich verlassen!"},{"de":"Träumst du manchmal von einer Weltreise? – Ja, ich träume oft davon."},{"de":"Hast du dich an den neuen Kollegen gewöhnt? – Ja, ich habe mich schnell an ihn gewöhnt."},{"de":"Kümmerst du dich um die Kinder? – Keine Sorge, ich kümmere mich um sie."},{"de":"Worauf wartest du? – Ich warte auf den Bus."},{"de":"Auf wen wartest du? – Ich warte auf meine Freundin."},{"de":"Mit wem hast du gestern gesprochen? – Ich habe mit dem Abteilungsleiter gesprochen."},{"de":"Worauf freust du dich besonders? – Ich freue mich auf das Konzert."},{"de":"Bei wem hast du dich bedankt? – Ich habe mich bei meiner Kollegin bedankt."},{"de":"Wovon hängt eure Entscheidung ab? – Sie hängt vom Preis ab."},{"de":"Wovon träumst du nachts? – Ich träume oft vom Fliegen."},{"de":"Wen bittest du um Hilfe? – Ich bitte meinen Bruder um Hilfe."},{"de":"Womit beschäftigst du dich gerade? – Ich beschäftige mich mit Grammatik."},{"de":"Wem gratulierst du? – Ich gratuliere meiner Schwester zum Geburtstag."},{"de":"Worum geht es in dem Artikel? – Es geht um erneuerbare Energien."},{"de":"Es hängt davon ab, ob wir morgen grillen können."},{"de":"Ob wir morgen grillen können, hängt ganz von der Wettervorhersage ab."},{"de":"Ich freue mich schon riesig auf das nächste Wochenende, weil wir ans Meer fahren."},{"de":"Ich habe mich sehr über die Geburtstagsgeschenke meiner Freunde gefreut."},{"de":"Alle Kollegen haben mir herzlich zu meinem neuen Job gratuliert."},{"de":"Letztes Wochenende war ich zum ersten Mal in München. Die Stadt hat mir sofort sehr gut gefallen."},{"de":"Ich mag eigentlich kein schweres Essen, aber der Schweinebraten hat mir trotzdem ausgezeichnet geschmeckt."},{"de":"Du hast eine neue Brille, oder? Sie gefällt mir wirklich gut!"},{"de":"Unsere Nachbarn haben einen neuen Hund, aber wir mögen ihn nicht, weil er immer bellt."},{"de":"Das Essen in der Kantine schmeckt uns leider überhaupt nicht."},{"de":"Warum isst du die Pizza nicht? Schmeckt sie dir nicht?"},{"de":"Ich mag den neuen Chef überhaupt nicht."},{"de":"Ich esse nicht gern Oliven."},{"de":"Hat euch das Konzert gut gefallen?"},{"de":"Der Kuchen von deiner Oma hat mir fantastisch geschmeckt."}]);
 CLASS_TOPICS.push(
@@ -3173,6 +3207,272 @@ function renderBook(){
   v.replaceChildren(w);
 }
 
+/* ---------- Verbos: tablas de verbos fuertes (infinitivo, Präteritum, Partizip II, auxiliar, español) ---------- */
+var VERB_RAW=[
+'backen|h|backte/buk|gebacken|bäckt/backt|asar (en el horno)','befehlen|h|befahl|befohlen|befiehlt|ordenar','beginnen|h|begann|begonnen||comenzar','beißen|h|biss|gebissen||morder',
+'biegen|h|bog|gebogen||doblar, curvar','bieten|h|bot|geboten||ofrecer','binden|h|band|gebunden||unir, atar','bitten|h|bat|gebeten||pedir a alguien',
+'blasen|h|blies|geblasen|bläst|soplar','bleiben|s|blieb|geblieben||quedarse','braten|h|briet|gebraten|brät|rostir, asar','brechen|h|brach|gebrochen|bricht|romper',
+'dringen|s|drang|gedrungen||penetrar','empfehlen|h|empfahl|empfohlen|empfiehlt|recomendar','erschrecken|s|erschrak|erschrocken|erschrickt|asustarse','essen|h|aß|gegessen|isst|comer',
+'fahren|s|fuhr|gefahren|fährt|ir en coche, viajar','fallen|s|fiel|gefallen|fällt|caer','fangen|h|fing|gefangen|fängt|atrapar','finden|h|fand|gefunden||encontrar',
+'fliegen|s|flog|geflogen||volar','fliehen|s|floh|geflohen||huir','fließen|s|floss|geflossen||fluir','fressen|h|fraß|gefressen|frisst|devorar (animales)','frieren|h|fror|gefroren||helar, tener frío',
+'geben|h|gab|gegeben|gibt|dar','gehen|s|ging|gegangen||ir andando','gelingen|s|gelang|gelungen||conseguir, salir bien','gelten|h|galt|gegolten|gilt|valer',
+'genießen|h|genoss|genossen||disfrutar','geschehen|s|geschah|geschehen|geschieht|ocurrir, suceder','gewinnen|h|gewann|gewonnen||ganar','gießen|h|goss|gegossen||verter, regar',
+'gleichen|h|glich|geglichen||parecerse','gleiten|s|glitt|geglitten||deslizarse','graben|h|grub|gegraben|gräbt|cavar','greifen|h|griff|gegriffen||coger, agarrar',
+'halten|h|hielt|gehalten|hält|mantener, parar','hängen|h|hing|gehangen||colgar (estar colgado)','heben|h|hob|gehoben||levantar','heißen|h|hieß|geheißen||llamarse',
+'helfen|h|half|geholfen|hilft|ayudar','klingen|h|klang|geklungen||sonar','kommen|s|kam|gekommen||venir','kriechen|s|kroch|gekrochen||arrastrarse',
+'laden|h|lud|geladen|lädt|cargar','lassen|h|ließ|gelassen|lässt|dejar','laufen|s|lief|gelaufen|läuft|correr','leiden|h|litt|gelitten||sufrir',
+'leihen|h|lieh|geliehen||prestar','lesen|h|las|gelesen|liest|leer','liegen|h|lag|gelegen||estar tumbado','lügen|h|log|gelogen||mentir',
+'meiden|h|mied|gemieden||evitar','messen|h|maß|gemessen|misst|medir','nehmen|h|nahm|genommen|nimmt|tomar, coger','pfeifen|h|pfiff|gepfiffen||silbar',
+'raten|h|riet|geraten|rät|aconsejar, adivinar','reiben|h|rieb|gerieben||frotar','reißen|h|riss|gerissen||arrancar, rasgar','reiten|s|ritt|geritten||montar a caballo',
+'riechen|h|roch|gerochen||oler','rufen|h|rief|gerufen||llamar, gritar','saufen|h|soff|gesoffen|säuft|beber (animales)','schaffen|h|schuf|geschaffen||crear',
+'scheinen|h|schien|geschienen||brillar, parecer','schelten|h|schalt|gescholten|schilt|reñir','schieben|h|schob|geschoben||empujar','schießen|h|schoss|geschossen||disparar',
+'schlafen|h|schlief|geschlafen|schläft|dormir','schlagen|h|schlug|geschlagen|schlägt|pegar, golpear','schleichen|s|schlich|geschlichen||moverse sigilosamente','schließen|h|schloss|geschlossen||cerrar',
+'schlingen|h|schlang|geschlungen||enlazar, tragar','schmeißen|h|schmiss|geschmissen||tirar, lanzar','schmelzen|s|schmolz|geschmolzen|schmilzt|derretirse, fundir','schneiden|h|schnitt|geschnitten||cortar',
+'schreiben|h|schrieb|geschrieben||escribir','schreien|h|schrie|geschrien||gritar','schreiten|s|schritt|geschritten||caminar con paso solemne','schweigen|h|schwieg|geschwiegen||callarse',
+'schwimmen|s|schwamm|geschwommen||nadar','schwingen|h|schwang|geschwungen||blandir, oscilar','schwören|h|schwor|geschworen||jurar','sehen|h|sah|gesehen|sieht|ver',
+'singen|h|sang|gesungen||cantar','sinken|s|sank|gesunken||hundirse','sitzen|h|saß|gesessen||estar sentado','sprechen|h|sprach|gesprochen|spricht|hablar',
+'springen|s|sprang|gesprungen||saltar','stechen|h|stach|gestochen|sticht|pinchar','stehen|h|stand|gestanden||estar de pie','stehlen|h|stahl|gestohlen|stiehlt|robar',
+'steigen|s|stieg|gestiegen||subir, aumentar','sterben|s|starb|gestorben|stirbt|morir','stinken|h|stank|gestunken||apestar','stoßen|h|stieß|gestoßen|stößt|empujar, dar un golpe',
+'streichen|h|strich|gestrichen||tachar, pintar','streiten|h|stritt|gestritten||discutir, pelearse','tragen|h|trug|getragen|trägt|llevar','treffen|h|traf|getroffen|trifft|encontrarse con, acertar',
+'treiben|h|trieb|getrieben||impulsar, practicar (deporte)','treten|s|trat|getreten|tritt|pisar, dar un paso','trinken|h|trank|getrunken||beber','tun|h|tat|getan||hacer',
+'verderben|s|verdarb|verdorben|verdirbt|echarse a perder','vergessen|h|vergaß|vergessen|vergisst|olvidar','verlieren|h|verlor|verloren||perder','wachsen|s|wuchs|gewachsen|wächst|crecer',
+'waschen|h|wusch|gewaschen|wäscht|lavar','weichen|s|wich|gewichen||ceder, retroceder','weisen|h|wies|gewiesen||indicar, señalar','werben|h|warb|geworben|wirbt|hacer publicidad',
+'werfen|h|warf|geworfen|wirft|lanzar','wiegen|h|wog|gewogen||pesar','ziehen|h|zog|gezogen||tirar, estirar','zwingen|h|zwang|gezwungen||obligar',
+/* verbos mixtos y muy frecuentes que completan la lista */
+'sein|s|war|gewesen|ist|ser, estar','haben|h|hatte|gehabt|hat|tener','werden|s|wurde|geworden|wird|llegar a ser, volverse','wissen|h|wusste|gewusst|weiß|saber',
+'kennen|h|kannte|gekannt||conocer','bringen|h|brachte|gebracht||traer, llevar','denken|h|dachte|gedacht||pensar','nennen|h|nannte|genannt||nombrar, llamar',
+'rennen|s|rannte|gerannt||correr (rápido)','brennen|h|brannte|gebrannt||arder, quemar','verstehen|h|verstand|verstanden||entender','bekommen|h|bekam|bekommen||recibir',
+'anfangen|h|fing an|angefangen|fängt an|empezar','einladen|h|lud ein|eingeladen|lädt ein|invitar','aufwachen|s|wachte auf|aufgewacht||despertarse','einschlafen|s|schlief ein|eingeschlafen|schläft ein|dormirse',
+'begegnen|s|begegnete|begegnet||encontrarse con (por casualidad)','passieren|s|passierte|passiert||pasar, suceder','vorkommen|s|kam vor|vorgekommen||ocurrir, parecer','aufschlagen|h|schlug auf|aufgeschlagen|schlägt auf|abrir (un libro)'
+];
+var VERB_FREQ='sein haben werden gehen kommen sehen geben nehmen essen trinken sprechen schreiben lesen fahren finden bleiben helfen schlafen laufen bringen denken wissen kennen treffen tragen stehen sitzen liegen halten heißen lassen fallen fangen beginnen verlieren vergessen ziehen schneiden rufen singen schwimmen steigen tun bitten bieten gewinnen brechen waschen werfen verstehen bekommen anfangen einladen schließen schlagen schreien sterben springen';
+var VERBS=VERB_RAW.map(function(l){ var p=l.split('|'); return {inf:p[0], aux:p[1], prat:p[2], pp:p[3], pres:p[4]||'', es:p[5], freq:(' '+VERB_FREQ+' ').indexOf(' '+p[0]+' ')>=0}; });
+var VB={stage:'pick', kind:'table', n:8, set:'freq', rows:[], done:false, last:null, focus:null};
+function vbStats(){ return readJSON('lena.vb')||{}; }
+function vbFold(s){ return String(s||'').toLowerCase().replace(/\s+/g,' ').trim().replace(/ß/g,'ss').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue'); }
+function vbEs(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\([^)]*\)/g,' ').replace(/[^a-zñ ]/g,' ').replace(/\s+/g,' ').trim(); }
+function vbLev(a,b){ var m=a.length,n=b.length; if(Math.abs(m-n)>1) return 2; var d=[]; for(var i=0;i<=m;i++){ d[i]=[i]; } for(var j=1;j<=n;j++) d[0][j]=j; for(i=1;i<=m;i++) for(j=1;j<=n;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[m][n]; }
+function vbOk(col, given, verb){
+  var g=String(given||'').trim(); if(!g) return false;
+  if(col==='aux') return g===verb.aux;
+  if(col==='es'){
+    var gv=vbEs(g); if(!gv) return false;
+    return verb.es.split(/[,;\/]/).some(function(p){ var pv=vbEs(p); return pv && (pv===gv || (pv.length>=6 && vbLev(pv,gv)<=1)); });
+  }
+  var exp = col==='inf' ? [verb.inf] : col==='prat' ? verb.prat.split('/') : col==='pres' ? verb.pres.split('/') : col==='perf' ? [ (verb.aux==='s'?'ist ':'hat ')+verb.pp ] : [verb.pp];
+  var gf=vbFold(g).replace(/^(er|sie|es)\s+/,'');
+  return exp.some(function(e){ return vbFold(e).replace(/^(er|sie|es)\s+/,'')===gf; });
+}
+function vbShow(col, verb){ return col==='inf'?verb.inf : col==='prat'?verb.prat.replace('/',' / ') : col==='pp'?verb.pp : col==='pres'?(verb.pres?'er '+verb.pres.replace('/',' / '):'—') : col==='aux'?(verb.aux==='s'?'sein':'haben') : col==='perf'?((verb.aux==='s'?'ist ':'hat ')+verb.pp) : verb.es; }
+var VB_COLS=[['inf','Infinitiv'],['prat','Präteritum'],['pp','Partizip II'],['aux','Hilfsverb'],['pres','er/sie/es (Präsens)'],['es','Español']];
+function vbPick(set,n,only){
+  var st=vbStats(), pool=VERBS.filter(function(v){ return set==='all' || v.freq; });
+  if(only) pool=VERBS.filter(function(v){ return only.indexOf(v.inf)>=0; });
+  else if(set==='weak'){ pool=VERBS.filter(function(v){ var s=st[v.inf]; return s && s.bad>s.ok-0; }); if(pool.length<4) pool=VERBS.filter(function(v){ return v.freq; }); }
+  /* weak verbs first, then ones never seen, then random */
+  var scored=shuffled(pool).map(function(v){ var s=st[v.inf]; return {v:v, k:(s?(s.bad-s.ok)+Math.random():(-0.5+Math.random()))}; }).sort(function(a,b){ return b.k-a.k; });
+  return scored.slice(0,n).map(function(x){ return x.v; });
+}
+function vbBuild(kind, verbs){
+  return verbs.map(function(v){
+    var hidden=[], cols;
+    if(kind==='perf') hidden=['perf'];
+    else if(kind==='es') hidden=['inf','prat','pp'];
+    else {
+      cols=['inf','prat','pp','aux','es']; if(v.pres) cols.push('pres');
+      var k=2+Math.floor(Math.random()*2); hidden=shuffled(cols).slice(0,k);
+      if(hidden.length>=cols.length) hidden.pop();
+    }
+    return {v:v, hidden:hidden, ans:{}, res:null};
+  });
+}
+function vbStart(kind, n, set, only){
+  var verbs=vbPick(set,n,only); if(!verbs.length){ toast('No hay verbos para practicar.'); return; }
+  VB.kind=kind; VB.stage='run'; VB.rows=vbBuild(kind,verbs); VB.done=false; VB.last=null; renderVerbs();
+}
+function vbCheck(){
+  var st=vbStats(), ok=0, tot=0, failed=[];
+  VB.rows.forEach(function(r){
+    var bad=false; r.res={};
+    r.hidden.forEach(function(c){ var good=vbOk(c, r.ans[c], r.v); r.res[c]=good; tot++; if(good) ok++; else bad=true; });
+    var s=st[r.v.inf]=st[r.v.inf]||{ok:0,bad:0}; if(bad){ s.bad++; failed.push(r.v.inf); } else s.ok++;
+  });
+  kvSet('lena.vb', JSON.stringify(st));
+  VB.done=true; VB.last={ok:ok, tot:tot, failed:failed};
+  logAct('ex', VB.rows.length); P.exDone=(P.exDone||0)+VB.rows.length; P.exOk=(P.exOk||0)+VB.rows.filter(function(r){ return r.hidden.every(function(c){ return r.res[c]; }); }).length;
+  updateStreak(); save('profile'); pushMeta();
+  renderVerbs(); var v=$('vView'); if(v) v.scrollTop=0;
+}
+function vbCell(r, col){
+  var td=h('td');
+  if(r.hidden.indexOf(col)<0){ td.append(h('span',null,vbShow(col,r.v))); if(col==='aux'||col==='es') td.className='vb-s'; return td; }
+  var done=VB.done, good=done && r.res[col];
+  td.className='vb-hid'+(done?(good?' ok':' bad'):'');
+  if(col==='aux'){
+    ['h','s'].forEach(function(x){ var b=h('button','vb-aux'+(r.ans.aux===x?' sel':''), x==='h'?'haben':'sein'); b.type='button'; b.disabled=done; b.addEventListener('click',function(){ r.ans.aux=x; renderVerbs(true); }); td.append(b); });
+  } else {
+    var inp=h('input','vb-in'); inp.type='text'; inp.value=r.ans[col]||''; inp.disabled=done;
+    inp.setAttribute('autocomplete','off'); inp.setAttribute('autocorrect','off'); inp.setAttribute('autocapitalize','none'); inp.setAttribute('spellcheck','false');
+    inp.setAttribute('aria-label', (VB_COLS.filter(function(c){ return c[0]===col; })[0]||['', 'Perfekt'])[1]+': '+r.v.es);
+    if(col==='perf') inp.placeholder='hat/ist + participio';
+    inp.addEventListener('input',function(){ r.ans[col]=inp.value; });
+    inp.addEventListener('focus',function(){ VB.focus=inp; });
+    td.append(inp);
+  }
+  if(done && !good) td.append(h('div','vb-fix', vbShow(col,r.v)));
+  return td;
+}
+function renderVerbs(keep){
+  if(mode!=='v') return;
+  var v=$('vView'), w=h('div','exwrap'), sy=v.scrollTop;
+  var hd=h('div'); hd.append(h('h2','ex-h2','Verbos'), h('p','ex-lead','Tablas de verbos fuertes y mixtos: rellena lo que falta. Sin gastar saldo de Claude y con las soluciones del libro.')); w.append(hd);
+  if(VB.stage==='pick'){
+    var st=vbStats(), weakN=VERBS.filter(function(x){ var s=st[x.inf]; return s && s.bad>s.ok; }).length;
+    var opt=h('div','tcard'); opt.append(h('div','section-label','1. ¿Qué verbos?'));
+    var c1=h('div','bk-lib');
+    [['freq','Los más usados ('+VERBS.filter(function(x){ return x.freq; }).length+')'],['all','Todos ('+VERBS.length+')'],['weak','Mis fallos'+(weakN?' ('+weakN+')':'')]].forEach(function(o){ var b=h('button','chip'+(VB.set===o[0]?' strong':''),o[1]); b.type='button'; b.setAttribute('aria-pressed',String(VB.set===o[0])); b.addEventListener('click',function(){ VB.set=o[0]; renderVerbs(); }); c1.append(b); });
+    opt.append(c1, h('div','section-label','2. ¿Cuántos?'));
+    var c2=h('div','bk-lib'); [6,8,12,16].forEach(function(n){ var b=h('button','chip'+(VB.n===n?' strong':''),String(n)); b.type='button'; b.setAttribute('aria-pressed',String(VB.n===n)); b.addEventListener('click',function(){ VB.n=n; renderVerbs(); }); c2.append(b); });
+    opt.append(c2); w.append(opt);
+    [['table','Tabla con huecos','Faltan 2 o 3 celdas por verbo (infinitivo, Präteritum, Partizip II, haben/sein, presente o español). Complétalas.'],
+     ['perf','Perfekt completo','Te doy el infinitivo y el español: escribe la forma del Perfekt (hat/ist + participio).'],
+     ['es','Del español al alemán','Te doy el significado: escribe el infinitivo, el Präteritum y el Partizip II.']].forEach(function(o){
+      var c=h('button','vb-mode'); c.type='button'; c.append(h('b',null,o[1]), h('span',null,o[2])); c.addEventListener('click',function(){ vbStart(o[0],VB.n,VB.set); }); w.append(c);
+    });
+    w.append(h('p','note','Con * en el libro se marcan los verbos que forman el Perfekt con «sein»; aquí lo tienes como «Hilfsverb».'));
+    v.replaceChildren(w); return;
+  }
+  var bar=h('div','bk-bar'); var q=h('button','btn','✕ Salir'); q.type='button'; q.addEventListener('click',function(){ VB.stage='pick'; renderVerbs(); }); bar.append(q);
+  ['ä','ö','ü','ß'].forEach(function(ch){ var b=h('button','btn vb-ch',ch); b.type='button'; b.addEventListener('mousedown',function(e){ e.preventDefault(); }); b.addEventListener('click',function(){ var i=VB.focus; if(!i||!document.body.contains(i)||i.disabled) return; var a=i.selectionStart||i.value.length, e2=i.selectionEnd||a; i.value=i.value.slice(0,a)+ch+i.value.slice(e2); i.dispatchEvent(new Event('input')); i.focus(); try{ i.setSelectionRange(a+1,a+1); }catch(x){} }); bar.append(b); });
+  w.append(bar);
+  if(VB.done && VB.last){ var sc=h('div','score'); sc.append(h('b',null,VB.last.ok+' / '+VB.last.tot), h('span',null, VB.last.failed.length? 'Fallaste en: '+VB.last.failed.join(', ')+'. La solución está en rojo bajo cada celda.' : '¡Todo correcto!')); w.append(sc); }
+  var sc2=h('div','vb-scroll'), tb=h('table','vb'), cols;
+  if(VB.kind==='perf') cols=[['inf','Infinitiv'],['es','Español'],['perf','Perfekt (er/sie/es)']];
+  else if(VB.kind==='es') cols=[['es','Español'],['inf','Infinitiv'],['prat','Präteritum'],['pp','Partizip II']];
+  else cols=VB_COLS;
+  var thr=h('tr'); cols.forEach(function(c){ thr.append(h('th',null,c[1])); }); var th=h('thead'); th.append(thr); tb.append(th);
+  var tbd=h('tbody'); VB.rows.forEach(function(r){ var tr=h('tr'); cols.forEach(function(c){ tr.append(vbCell(r,c[0])); }); tbd.append(tr); }); tb.append(tbd);
+  sc2.append(tb); w.append(sc2);
+  var act=h('div','bk-bar');
+  if(!VB.done){ var cb=h('button','btn primary big','Comprobar'); cb.type='button'; cb.addEventListener('click',vbCheck); act.append(cb); }
+  else {
+    var nb=h('button','btn primary','Otra tabla'); nb.type='button'; nb.addEventListener('click',function(){ vbStart(VB.kind,VB.n,VB.set); }); act.append(nb);
+    if(VB.last && VB.last.failed.length){ var fb=h('button','btn','Repetir solo los fallos'); fb.type='button'; fb.addEventListener('click',function(){ vbStart(VB.kind,VB.last.failed.length,'all',VB.last.failed); }); act.append(fb); }
+  }
+  w.append(act);
+  v.replaceChildren(w); if(keep) v.scrollTop=sy;
+}
+
+/* ---------- Leer: textos generados con preguntas y redacción ---------- */
+var LT_TOPICS=[['alltag','Vida diaria'],['reise','Viajes'],['arbeit','Trabajo'],['gesundheit','Salud'],['umwelt','Medio ambiente'],['kultur','Cultura y literatura'],['technik','Tecnología'],['geschichte','Historia y sociedad'],['mensch','Una persona / biografía'],['frei','Sorpréndeme']];
+var LT={stage:'pick', topic:'frei', len:'mid', busy:false, msg:'', doc:null, ans:{}, res:null, fb:{}, done:false, gloss:false, saved:false};
+function ltSave(){ try{ kvSet('lena.lt', JSON.stringify({doc:LT.doc, ans:LT.ans, res:LT.res, fb:LT.fb, done:LT.done, saved:LT.saved})); }catch(e){} }
+function ltLoad(){ var s=readJSON('lena.lt'); if(s&&s.doc){ LT.doc=s.doc; LT.ans=s.ans||{}; LT.res=s.res||null; LT.fb=s.fb||{}; LT.done=!!s.done; LT.saved=!!s.saved; LT.stage='run'; } }
+function ltNorm(j){
+  if(!j||typeof j.text!=='string'||!Array.isArray(j.questions)) return null;
+  var qs=[]; j.questions.forEach(function(q){
+    if(!q||!q.q&&!q.task) return; var t=q.t;
+    if(t==='mc' && Array.isArray(q.opts) && q.opts.length>=3 && typeof q.a==='number' && q.a>=0 && q.a<q.opts.length) qs.push({t:'mc',q:String(q.q),opts:q.opts.map(String),a:q.a,why:String(q.why||'')});
+    else if(t==='tf' && typeof q.a==='boolean') qs.push({t:'tf',q:String(q.q),a:q.a,why:String(q.why||'')});
+    else if(t==='gap' && q.a && String(q.q).indexOf('___')>=0) qs.push({t:'gap',q:String(q.q),a:String(q.a),hint:String(q.hint||''),why:String(q.why||'')});
+    else if(t==='open' && q.model) qs.push({t:'open',q:String(q.q),model:String(q.model)});
+    else if(t==='write' && q.model) qs.push({t:'write',q:String(q.task||q.q),model:String(q.model),min:Math.max(1,Math.min(5,q.min|0||2))});
+  });
+  if(qs.length<5) return null;
+  return {title:String(j.title||'Text').slice(0,90), text:j.text, gloss:(Array.isArray(j.glossary)?j.glossary:[]).filter(function(g){ return g&&g.de&&g.es; }).slice(0,14).map(function(g){ return {de:String(g.de),es:String(g.es)}; }), qs:qs};
+}
+async function ltGenerate(){
+  if(LT.busy) return; LT.busy=true; LT.msg=''; renderLeer();
+  var li=levelIdx(P.score), target=levelLabel(Math.min(LEVELS.length-1,li+1));
+  var tn=(LT_TOPICS.filter(function(t){ return t[0]===LT.topic; })[0]||[])[1]||'';
+  var words=LT.len==='short'?'180-230':LT.len==='long'?'380-460':'260-330';
+  var seen=readJSON('lena.ltseen')||[];
+  var p='You write German reading material for a Spanish-speaking learner whose level is '+levelLabel(li)+'. Write the text ONE step above that ('+target+'): natural, correct German with a few unknown words (about 8-12 new words) that the context lets the reader infer, Perfekt and Präteritum mixed as in real texts, some subordinate clauses. Topic: '+(LT.topic==='frei'?'any interesting everyday or cultural topic':tn)+'. Length '+words+' words, 3-5 paragraphs separated by \\n\\n. Do not reuse these titles: '+seen.slice(-8).join(' | ')+'.\n'+
+  'Then write 9 questions that can be answered ONLY from the text, in this order and mix: 3x "mc" (4 options, exactly one correct, plausible distractors), 2x "tf" (true/false), 1x "gap" (a sentence from or about the text with ___ for ONE verb form; "a" = the exact form, "hint" = infinitive), 2x "open" (short answer in German, "model" = a correct sample answer), 1x "write" (a 2-4 sentence writing task in German about the text or the reader\'s own experience; "model" = sample; "min" = minimum sentences). Questions in German, A2-B1 wording; the reading itself is the challenge. Check every answer against the text twice.\n'+
+  'Return ONLY JSON: {"title":"","text":"","glossary":[{"de":"noun with article / verb","es":"Spanish"}],"questions":[{"t":"mc","q":"","opts":["","","",""],"a":0,"why":"Spanish, 1 line"},{"t":"tf","q":"","a":true,"why":""},{"t":"gap","q":"","a":"","hint":"","why":""},{"t":"open","q":"","model":""},{"t":"write","task":"","model":"","min":2}]}';
+  try{
+    var j=await aiJSON(p,4200,{model:'claude-sonnet-5-5'}); var d=ltNorm(j);
+    if(!d) throw {code:'invalid_json'};
+    LT.doc=d; LT.ans={}; LT.res=null; LT.fb={}; LT.done=false; LT.saved=false; LT.stage='run'; LT.gloss=false;
+    seen.push(d.title); kvSet('lena.ltseen', JSON.stringify(seen.slice(-30))); ltSave();
+  }catch(e){ LT.msg='No pude crear el texto ('+((e&&e.code)||'error')+'). Prueba otra vez.'; }
+  LT.busy=false; if(mode==='l') renderLeer();
+}
+function ltNormGap(s){ return String(s||'').toLowerCase().trim().replace(/[.!?,;]+$/,'').replace(/\s+/g,' '); }
+async function ltCheck(){
+  if(LT.busy||!LT.doc) return; LT.busy=true; LT.msg=''; renderLeer();
+  var res={}, ok=0, tot=LT.doc.qs.length, pend=[];
+  LT.doc.qs.forEach(function(q,i){
+    var a=LT.ans[i];
+    if(q.t==='mc'){ res[i]=(a===q.a); }
+    else if(q.t==='tf'){ res[i]=(a===q.a); }
+    else if(q.t==='gap'){ res[i]=ltNormGap(a)===ltNormGap(q.a) || ltNormGap(a).replace(/ß/g,'ss')===ltNormGap(q.a).replace(/ß/g,'ss'); }
+    else pend.push(i);
+  });
+  try{
+    if(pend.length){
+      var items=pend.map(function(i){ var q=LT.doc.qs[i]; return {i:i,type:q.t,question:q.q,student:String(LT.ans[i]||'').slice(0,900),model:q.model,min_sentences:q.min||1}; });
+      var j=await aiJSON('You grade German reading-comprehension answers of an '+levelLabel(levelIdx(P.score))+' learner (Spanish speaker). TEXT:\n"""'+LT.doc.text.slice(0,3500)+'"""\nFor each item decide: ok=true if the content answers the question correctly according to the text (open) or fulfils the task with enough sentences (write); small grammar slips do NOT make it wrong, but empty or off-topic answers do. Never say the answer is wrong for a valid different wording. fb = 1-2 sentences in Spanish: what is right/wrong, then if there are grammar mistakes give "corrección:" with the corrected German sentence(s). Never use the model answer as the only valid one.\nITEMS: '+JSON.stringify(items)+'\nReturn ONLY JSON: {"r":[{"i":0,"ok":true,"fb":""}]}',2200,{model:'claude-sonnet-5-5'});
+      var map={}; (Array.isArray(j.r)?j.r:[]).forEach(function(x){ if(x&&typeof x.i==='number') map[x.i]=x; });
+      pend.forEach(function(i){ var x=map[i]; if(!String(LT.ans[i]||'').trim()){ res[i]=false; LT.fb[i]='Sin respuesta.'; } else if(x){ res[i]=!!x.ok; LT.fb[i]=String(x.fb||''); } else { res[i]=false; LT.fb[i]='No pude corregir esta; inténtalo de nuevo.'; } });
+    }
+  }catch(e){ LT.busy=false; LT.msg='No pude corregir las respuestas libres ('+((e&&e.code)||'error')+'). Tus respuestas siguen ahí; pulsa Comprobar otra vez.'; renderLeer(); return; }
+  Object.keys(res).forEach(function(k){ if(res[k]) ok++; });
+  LT.res=res; LT.done=true; LT.busy=false;
+  logAct('ex', 1); P.exDone=(P.exDone||0)+1; if(ok/tot>=0.7) P.exOk=(P.exOk||0)+1;
+  P.score=Math.max(20,Math.min(100,(P.score||32)+Math.min(1,ok*0.08)));
+  updateStreak(); save('profile'); pushMeta(); ltSave(); renderLeer(); var v=$('lView'); if(v) v.scrollTop=0;
+}
+function ltSaveWords(){
+  var n=0; (LT.doc.gloss||[]).forEach(function(g){ if(findWord(g.de)) return; V.words.push({de:g.de.slice(0,80), es:g.es.slice(0,100), ex:'', exEs:'', uses:0, at:-500, cls:1, rev:0}); n++; });
+  LT.saved=true; save('vocab'); ltSave(); renderHeader(); toast(n?('Añadí '+n+' palabras al repaso.'):'Ya tenías todas esas palabras.'); renderLeer();
+}
+function renderLeer(){
+  if(mode!=='l') return;
+  var v=$('lView'), w=h('div','exwrap'), sy=v.scrollTop;
+  w.append(h('h2','ex-h2','Leer'), h('p','ex-lead','Un texto algo por encima de tu nivel, con preguntas de comprensión y una pequeña redacción.'));
+  if(LT.msg) w.append(h('p','note',LT.msg));
+  if(LT.busy){ w.append(h('p','note', LT.doc&&LT.stage==='run' ? 'Corrigiendo tus respuestas…' : 'Escribiendo el texto y las preguntas… (unos 20-40 s)')); v.replaceChildren(w); return; }
+  if(LT.stage==='pick' || !LT.doc){
+    var c=h('div','tcard'); c.append(h('div','section-label','Tema'));
+    var r=h('div','bk-lib'); LT_TOPICS.forEach(function(t){ var b=h('button','chip'+(LT.topic===t[0]?' strong':''),t[1]); b.type='button'; b.setAttribute('aria-pressed',String(LT.topic===t[0])); b.addEventListener('click',function(){ LT.topic=t[0]; renderLeer(); }); r.append(b); });
+    c.append(r, h('div','section-label','Longitud'));
+    var r2=h('div','bk-lib'); [['short','Corto'],['mid','Medio'],['long','Largo']].forEach(function(t){ var b=h('button','chip'+(LT.len===t[0]?' strong':''),t[1]); b.type='button'; b.setAttribute('aria-pressed',String(LT.len===t[0])); b.addEventListener('click',function(){ LT.len=t[0]; renderLeer(); }); r2.append(b); });
+    c.append(r2); w.append(c);
+    var g=h('button','btn primary big','Crear texto'); g.type='button'; g.addEventListener('click',ltGenerate); w.append(g);
+    if(LT.doc){ var b2=h('button','btn','Volver a mi último texto'); b2.type='button'; b2.addEventListener('click',function(){ LT.stage='run'; renderLeer(); }); w.append(b2); }
+    v.replaceChildren(w); return;
+  }
+  var d=LT.doc, art=h('div','tcard'); art.append(h('h3','ex-h2 lt-t',d.title));
+  var sp=h('button','btn','🔊 Escuchar'); sp.type='button'; sp.addEventListener('click',function(){ try{ speak(d.text.replace(/\n+/g,' '), baseRate(), sp); }catch(e){} });
+  d.text.split(/\n\n+/).forEach(function(p){ art.append(h('p','lt-p',p)); }); art.append(sp);
+  var gb=h('button','btn',LT.gloss?'Ocultar vocabulario':'Ver vocabulario ('+d.gloss.length+')'); gb.type='button'; gb.addEventListener('click',function(){ LT.gloss=!LT.gloss; renderLeer(); }); art.append(gb);
+  if(LT.gloss){ var ul=h('ul','lt-gl'); d.gloss.forEach(function(x){ var li2=h('li'); li2.append(h('b',null,x.de),document.createTextNode(' — '+x.es)); ul.append(li2); }); art.append(ul); var sv=h('button','btn',LT.saved?'✓ Guardadas en el repaso':'Guardar en mi repaso'); sv.type='button'; sv.disabled=LT.saved; sv.addEventListener('click',ltSaveWords); art.append(sv); }
+  w.append(art);
+  if(LT.done && LT.res){ var okn=Object.keys(LT.res).filter(function(k){ return LT.res[k]; }).length; var sc=h('div','score'); sc.append(h('b',null,okn+' / '+d.qs.length), h('span',null, okn===d.qs.length?'¡Perfecto!':'Mira las correcciones en cada pregunta.')); w.append(sc); }
+  d.qs.forEach(function(q,i){
+    var c2=h('div','tcard lt-q'); c2.append(h('div','section-label',(i+1)+'. '+({mc:'Elige la correcta',tf:'Verdadero o falso',gap:'Completa con el verbo',open:'Responde',write:'Redacta'})[q.t]));
+    c2.append(h('p','lt-qt', q.q));
+    var done=LT.done, good=done&&LT.res[i];
+    if(q.t==='mc'){ q.opts.forEach(function(o,k){ var b=h('button','vb-aux lt-o'+(LT.ans[i]===k?' sel':'')+(done&&k===q.a?' ok':'')+(done&&LT.ans[i]===k&&k!==q.a?' bad':''),o); b.type='button'; b.disabled=done; b.addEventListener('click',function(){ LT.ans[i]=k; renderLeer(); v2(); }); c2.append(b); }); }
+    else if(q.t==='tf'){ var rw=h('div','bk-lib'); [[true,'Richtig'],[false,'Falsch']].forEach(function(o){ var b=h('button','vb-aux lt-o'+(LT.ans[i]===o[0]?' sel':'')+(done&&o[0]===q.a?' ok':'')+(done&&LT.ans[i]===o[0]&&o[0]!==q.a?' bad':''),o[1]); b.type='button'; b.disabled=done; b.addEventListener('click',function(){ LT.ans[i]=o[0]; renderLeer(); v2(); }); rw.append(b); }); c2.append(rw); }
+    else {
+      var el=q.t==='gap'?h('input','vb-in'):h('textarea','lt-ta'); if(q.t!=='gap') el.rows=q.t==='write'?5:2; else el.type='text';
+      el.value=LT.ans[i]||''; el.disabled=done; el.setAttribute('autocomplete','off'); el.setAttribute('autocorrect','off'); el.setAttribute('spellcheck','false'); el.setAttribute('aria-label','Respuesta '+(i+1));
+      el.addEventListener('input',function(){ LT.ans[i]=el.value; ltSave(); }); c2.append(el);
+      if(q.t==='gap'&&q.hint) c2.append(h('p','note','Infinitivo: '+q.hint));
+    }
+    if(done){ c2.append(h('p','lt-fb '+(good?'ok':'bad'), (good?'✓ ':'✗ ')+(q.t==='gap'&&!good?'Correcto: '+q.a+'. ':'')+(LT.fb[i]||q.why||''))); if((q.t==='open'||q.t==='write')&&q.model) c2.append(h('p','note','Ejemplo: '+q.model)); }
+    w.append(c2);
+  });
+  function v2(){ var vv=$('lView'); vv.scrollTop=sy; }
+  var act=h('div','bk-bar');
+  if(!LT.done){ var cb=h('button','btn primary big','Comprobar'); cb.type='button'; cb.addEventListener('click',ltCheck); act.append(cb); }
+  var nb=h('button','btn', LT.done?'Texto nuevo':'Cambiar de texto'); nb.type='button'; nb.addEventListener('click',function(){ LT.stage='pick'; renderLeer(); }); act.append(nb);
+  w.append(act); v.replaceChildren(w); v.scrollTop=sy;
+}
+
+ltLoad();
 /* ---------- Start ---------- */
 if(NATIVE) $('micBtn').classList.add('native');
 loadAll();
@@ -3181,7 +3481,7 @@ qLoad();
 tLoad();
 renderAll();
 bookLoad();
-setMode(['ex','q','w','r','b'].indexOf(kvGet('lena.mode'))>=0 ? kvGet('lena.mode') : 'chat');
+setMode(['ex','q','w','r','b','v','l'].indexOf(kvGet('lena.mode'))>=0 ? kvGet('lena.mode') : 'chat');
 if(NATIVE && !remGet()) { remSet(true,19,0); toast('Te avisaré cada día a las 19:00. Puedes cambiarlo en la pestaña Hoy.'); }
 pushMeta();
 window.__launch();
