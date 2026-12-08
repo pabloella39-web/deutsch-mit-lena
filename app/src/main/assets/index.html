@@ -627,6 +627,7 @@ table.vb td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top;m
     <label class="opt" id="convoOpt"><input type="checkbox" id="convoMode"><span>Modo conversación (manos libres)<small>Cuando Lena termina de hablar, se abre el micrófono, y lo que dices se envía solo.</small></span></label>
     <label class="opt"><input type="radio" name="rate" id="rate-normal" value="normal"><span>Velocidad normal</span></label>
     <label class="opt"><input type="radio" name="rate" id="rate-lento" value="lento"><span>Más despacio</span></label>
+    <div class="field" id="voicePick" hidden><label for="voiceSel">Voz alemana</label><select id="voiceSel"></select><p class="note">Elige la que suene más natural. Las que dicen «red» necesitan internet y suelen ser las mejores.</p></div>
     <p class="note" id="voiceNote"></p>
     <div><button type="button" class="btn" id="voiceInstall" hidden>Instalar la voz alemana</button></div>
   </div>
@@ -1261,7 +1262,17 @@ function renderVocab(){
     li.append(main, side); list.append(li);
   });
 }
+function fillVoices(){
+  var box=$('voicePick'); if(!box) return;
+  var list=[]; try{ if(NATIVE && window.Android.voices) list=JSON.parse(window.Android.voices()||'[]'); }catch(e){}
+  if(list.length<2){ box.hidden=true; return; }
+  var sel=$('voiceSel'), cur=kvGet('lena.voice')||''; sel.replaceChildren();
+  var a=document.createElement('option'); a.value=''; a.textContent='Automática (la mejor disponible)'; sel.append(a);
+  list.forEach(function(v,i){ var o=document.createElement('option'); o.value=v.n; o.textContent='Voz '+(i+1)+(v.c?' ('+v.c+')':'')+(v.net?' · red':' · sin conexión'); sel.append(o); });
+  sel.value=cur; box.hidden=false;
+}
 function renderSettings(){
+  fillVoices();
   $('apiKey').value=getKey(); $('modelName').value=getModel(); $('apiStatus').textContent=''; $('apiStatus').className='status';
   var st=ttsState();
   var ar=$('autoRead'); ar.checked=!!P.settings.autoRead; ar.disabled=(st==='none');
@@ -1989,6 +2000,7 @@ $('setupSave').addEventListener('click',function(){ saveAndTest($('setupKey').va
 $('apiSave').addEventListener('click',function(){ saveAndTest($('apiKey').value, $('modelName').value, $('apiStatus'), $('apiSave')); });
 $('autoRead').addEventListener('change',function(e){ P.settings.autoRead=e.target.checked; save('profile'); });
 $('convoMode').addEventListener('change',function(e){ P.settings.convo=e.target.checked; if(P.settings.convo){ P.settings.autoRead=true; $('autoRead').checked=true; } save('profile'); renderChat(); });
+$('voiceSel').addEventListener('change',function(){ var v=$('voiceSel').value; kvSet('lena.voice',v); try{ window.Android.setVoice(v); }catch(e){} speak('So klinge ich jetzt. Gefällt dir diese Stimme?'); });
 document.querySelectorAll('input[name="rate"]').forEach(function(r){ r.addEventListener('change',function(){ P.settings.rate=r.value; save('profile'); speak('So spreche ich jetzt.'); }); });
 document.querySelectorAll('input[name="pace"]').forEach(function(r){ r.addEventListener('change',function(){ P.settings.pace=r.value; save('profile'); }); });
 $('voiceInstall').addEventListener('click',function(){ try{ window.Android.openTtsInstall(); }catch(e){} });

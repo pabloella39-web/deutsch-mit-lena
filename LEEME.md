@@ -138,3 +138,7 @@ Nueva pestaña «Libro»: eliges el PDF del libro en tu tablet (queda guardado s
 - **Leer**: la IA (Sonnet) escribe un texto un escalón por encima de tu nivel con 9 preguntas: test, verdadero/falso, hueco de verbo, preguntas abiertas y una redacción. Las abiertas se corrigen con IA; el resto, en local. Vocabulario del texto guardable en el repaso.
 - **Verbos**: tablas de verbos fuertes y mixtos (137) con huecos: infinitivo, Präteritum, Partizip II, haben/sein, presente y español; también «Perfekt completo» y «del español al alemán». Sin gastar saldo; recuerda tus fallos.
 - Barra de pestañas desplazable. Contenido de clase nuevo (Perfekt, Präteritum vs. Perfekt, vocabulario de literatura).
+
+## v35 – Voz más natural
+- Al arrancar, la app elige sola la mejor voz alemana instalada (prefiere las de red y de mayor calidad).
+- Ajustes › Voz: selector «Voz alemana» para probar otras.

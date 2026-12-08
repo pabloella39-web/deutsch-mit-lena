@@ -27,6 +27,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
@@ -218,7 +219,37 @@ public class MainActivity extends Activity {
             ttsStatus = "nolang";
         } else {
             ttsStatus = "ok";
+            applyVoice();
         }
+    }
+
+    private java.util.List<android.speech.tts.Voice> germanVoices() {
+        java.util.List<android.speech.tts.Voice> out = new java.util.ArrayList<>();
+        try {
+            java.util.Set<android.speech.tts.Voice> all = tts.getVoices();
+            if (all == null) return out;
+            for (android.speech.tts.Voice v : all) {
+                if (v.getLocale() != null && "de".equals(v.getLocale().getLanguage())
+                        && !v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) out.add(v);
+            }
+            java.util.Collections.sort(out, (a, b) -> {
+                int qa = a.getQuality() + (a.isNetworkConnectionRequired() ? 50 : 0) + ("DE".equals(a.getLocale().getCountry()) ? 5 : 0);
+                int qb = b.getQuality() + (b.isNetworkConnectionRequired() ? 50 : 0) + ("DE".equals(b.getLocale().getCountry()) ? 5 : 0);
+                return qb - qa;
+            });
+        } catch (Throwable e) { /* API/engine without voices */ }
+        return out;
+    }
+
+    private void applyVoice() {
+        try {
+            String chosen = getSharedPreferences("lena", MODE_PRIVATE).getString("ttsVoice", "");
+            java.util.List<android.speech.tts.Voice> vs = germanVoices();
+            android.speech.tts.Voice pick = null;
+            for (android.speech.tts.Voice v : vs) if (v.getName().equals(chosen)) pick = v;
+            if (pick == null && !vs.isEmpty()) pick = vs.get(0);
+            if (pick != null) tts.setVoice(pick);
+        } catch (Throwable e) { /* keep default */ }
     }
 
     private void ttsDone(String id) {
@@ -518,6 +549,28 @@ public class MainActivity extends Activity {
                 checkGerman();
             }
             return ttsStatus;
+        }
+
+        @JavascriptInterface
+        public String voices() {
+            JSONArray a = new JSONArray();
+            try {
+                if (tts != null) for (android.speech.tts.Voice v : germanVoices()) {
+                    JSONObject o = new JSONObject();
+                    o.put("n", v.getName());
+                    o.put("q", v.getQuality());
+                    o.put("net", v.isNetworkConnectionRequired());
+                    o.put("c", v.getLocale().getCountry());
+                    a.put(o);
+                }
+            } catch (Throwable e) { }
+            return a.toString();
+        }
+
+        @JavascriptInterface
+        public void setVoice(String name) {
+            getSharedPreferences("lena", MODE_PRIVATE).edit().putString("ttsVoice", name == null ? "" : name).apply();
+            if (tts != null) applyVoice();
         }
 
         @JavascriptInterface
