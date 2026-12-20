@@ -142,3 +142,10 @@ Nueva pestaña «Libro»: eliges el PDF del libro en tu tablet (queda guardado s
 ## v35 – Voz más natural
 - Al arrancar, la app elige sola la mejor voz alemana instalada (prefiere las de red y de mayor calidad).
 - Ajustes › Voz: selector «Voz alemana» para probar otras.
+
+## v36 – Libro "Begegnungen B1+"
+- Pestaña Libro: guía del libro (capítulos con salto a Teil A–D, explicaciones gramaticales en español con páginas y botón "Practicar", "Explícame la página").
+- Ejercicios: bloque "Del libro Begegnungen B1+" (33 temas) que también entra en el repaso mezclado.
+- Leer: fuente "Del libro" (28 textos o una página cualquiera); la app lee la página del PDF del usuario con visión y crea 9 preguntas.
+- ~410 palabras del libro añadidas a las palabras de clase.
+- El PDF del libro NO está en el repositorio (copyright): se carga desde Libro → ＋ Añadir libro.
