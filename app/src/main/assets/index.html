@@ -171,6 +171,22 @@ a{color:var(--blue-ink)}
 .round.mic.native{border-color:var(--blue-ink);color:var(--blue-ink)}
 .round.mic.listening{background:var(--red);border-color:var(--red);color:var(--sheet)}
 .round:disabled{opacity:.4;cursor:default}
+.voiceview{position:fixed;inset:0;z-index:60;background:var(--paper);display:flex;flex-direction:column;padding:14px 18px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;gap:12px}
+.voiceview[hidden]{display:none}
+.vv-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vv-top b{font-size:1.05rem}
+.vv-orbwrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin:8px 0}
+.vv-orb{width:132px;height:132px;border-radius:50%;border:0;background:var(--blue);color:var(--on-blue);font-size:3rem;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(58,75,194,.45)}
+.vv-orb.listen{background:var(--red);animation:vvp 1.3s infinite}
+.vv-orb.think{opacity:.65;animation:vvt 1s infinite alternate}
+.vv-orb.speak{animation:vvp 1.8s infinite}
+@keyframes vvp{0%{box-shadow:0 0 0 0 rgba(120,120,200,.5)}100%{box-shadow:0 0 0 34px rgba(120,120,200,0)}}
+@keyframes vvt{from{transform:scale(.94)}to{transform:scale(1.04)}}
+.vv-lab{font-weight:700;color:var(--blue-ink)}
+.vv-card{border:1px solid var(--line);background:var(--sheet);border-radius:14px;padding:12px 14px}
+.vv-card .t{font-size:1.1rem;line-height:1.45}
+.vv-card.fix{border-color:var(--red-line);background:var(--red-soft)}
+.vv-opts{display:flex;flex-wrap:wrap;gap:8px}
 .convo{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--blue-ink);font-weight:700}
 .convo i{width:8px;height:8px;border-radius:50%;background:var(--red)}
 
@@ -511,6 +527,7 @@ table.vb td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top;m
   <div class="topicbar" id="topicbar" hidden>
     <span class="tb-label">Tema</span>
     <b id="topicName" lang="de"></b>
+    <button type="button" class="link" id="voiceBtn">🎙 Modo voz</button>
     <button type="button" class="link" id="changeTopic">Cambiar tema</button>
   </div>
 
@@ -654,6 +671,7 @@ table.vb td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top;m
   <div class="topics" id="topics2"></div>
 </section>
 
+<div class="voiceview" id="voiceView" hidden role="dialog" aria-label="Modo voz"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
@@ -905,7 +923,7 @@ window.__speechResult = function(text){
   text=String(text||'').trim(); if(!text) return;
   var inp=$('input'); var base=inp.value.trim();
   inp.value = base ? base+' '+text : text; autoGrow(); updateComposer();
-  if(P.settings.convo) send();
+  if(P.settings.convo||VOICE.on) send();
 };
 window.__speechError = function(code){
   setListening(false);
@@ -1065,6 +1083,7 @@ function applyReply(r, opener, allowNew, focus){
   notes.forEach(toast);
   save('chat','profile','vocab');
   var convo = P.settings.convo && NATIVE;
+  if(VOICE.on){ voiceSpeak(msg); return; }
   if(mode==='chat' && (P.settings.autoRead || convo)){
     var b=document.querySelector('#msgs li.lena:last-of-type .act[data-k="speak"]');
     if(ttsState()==='ok') speak(msg.de, null, b, convo ? function(){ setTimeout(startListening, 250); } : null);
@@ -1217,6 +1236,7 @@ function showSheet(id){
 }
 function closeSheets(){ var any=!$('scrim').hidden; document.querySelectorAll('.sheet').forEach(function(s){ s.hidden=true; }); $('scrim').hidden=true; $('resetConfirm').hidden=true; return any; }
 window.__onBack = function(){
+  if(VOICE.on){ voiceClose(); return true; }
   if(closeSheets()) return true;
   if(!$('micTip').hidden){ $('micTip').hidden=true; return true; }
   if(mode==='ex'){ if(EX.stage==='run' && EX.confirmQuit){ EX.confirmQuit=false; renderRun(); return true; } setMode('chat'); return true; }
@@ -3733,6 +3753,93 @@ function ltBookPick(w){
   var go=h('button','btn','Leer esa página'); go.type='button'; go.addEventListener('click',function(){ var p=Math.round(Number(ip.value)); if(p>=1&&p<=BEG.pagesTotal) ltGenerateBook('Página '+p,[p]); });
   row.append(ip,go); c.append(row); w.append(c);
 }
+
+
+/* ---------- Modo voz: conversación hablada con Lena (escuchar → responder en voz → corregir) ---------- */
+var VOICE={on:false, listenOn:false, partial:'', msg:'', tries:0, fixSpeak:true, hideText:false, es:false, sig:'', timer:null, legacy:false, now:''};
+function voiceLast(role){ for(var i=C.messages.length-1;i>=0;i--) if(C.messages[i].role===role) return C.messages[i]; return null; }
+function voiceOpen(){
+  if(!NATIVE){ toast('El modo voz solo funciona en la app instalada.'); return; }
+  if(!getKey()){ showSetup(); toast('Primero añade tu clave de Claude.'); return; }
+  VOICE.on=true; VOICE.tries=0; VOICE.msg=''; VOICE.partial=''; VOICE.legacy=false; VOICE.sig=''; $('voiceView').hidden=false;
+  if(VOICE.timer) clearInterval(VOICE.timer); VOICE.timer=setInterval(voiceRender,250);
+  if(!C.topic||!C.messages.length) startTopic('frei'); else voiceListen();
+  voiceRender();
+}
+function voiceClose(){
+  VOICE.on=false; VOICE.listenOn=false; if(VOICE.timer){ clearInterval(VOICE.timer); VOICE.timer=null; }
+  try{ window.Android.stopLive(); }catch(e){} stopSpeaking(); $('voiceView').hidden=true; setListening(false); renderAll();
+}
+function voiceListen(){
+  if(!VOICE.on||busy) return;
+  stopSpeaking(); VOICE.partial=''; VOICE.msg=''; VOICE.listenOn=true;
+  if(VOICE.legacy){ startListening(); return; }
+  try{ window.Android.listenLive('de-DE'); }catch(e){ VOICE.legacy=true; startListening(); }
+}
+function voiceTap(){
+  var st=voiceState();
+  if(st==='think') return;
+  if(st==='speak'){ stopSpeaking(); VOICE.tries=0; voiceListen(); return; }
+  if(st==='listen'){ VOICE.listenOn=false; try{ window.Android.stopLive(); }catch(e){} voiceRender(); return; }
+  VOICE.tries=0; voiceListen();
+}
+function voiceState(){ return busy ? 'think' : (curUtt ? 'speak' : (VOICE.listenOn ? 'listen' : 'idle')); }
+window.__liveReady=function(){};
+window.__livePartial=function(t){ if(VOICE.on){ VOICE.partial=String(t||''); voiceRender(); } };
+window.__liveResult=function(t){
+  if(!VOICE.on) return; t=String(t||'').trim(); VOICE.listenOn=false; VOICE.partial=''; VOICE.tries=0;
+  if(!t){ voiceRender(); return; }
+  $('input').value=t; send(); voiceRender();
+};
+window.__liveError=function(code){
+  if(!VOICE.on) return; VOICE.listenOn=false; VOICE.partial='';
+  if(code==='nomatch'){ VOICE.tries++; if(VOICE.tries<3){ setTimeout(voiceListen,300); return; } VOICE.msg='No te oigo. Toca el círculo para hablar.'; }
+  else if(code==='perm') VOICE.msg='Falta el permiso del micrófono. Actívalo en Ajustes del dispositivo → Aplicaciones → Deutsch mit Lena → Permisos.';
+  else if(code==='unavailable'){ VOICE.legacy=true; voiceListen(); return; }
+  else if(code==='network') VOICE.msg='El reconocimiento de voz necesita internet.';
+  else VOICE.msg='El micrófono no está disponible ahora. Toca el círculo para reintentar.';
+  voiceRender();
+};
+function voiceSpeak(msg){
+  var items=[], me=voiceLast('me');
+  if(VOICE.fixSpeak && me && me.fix && !me.fix.es && me.fix.de) items.push(['Besser: '+me.fix.de, 0.8, 'fix']);
+  items.push([msg.de, null, 'lena']);
+  if(ttsState()!=='ok'){ voiceListen(); return; }
+  (function next(i){
+    if(!VOICE.on) return;
+    if(i>=items.length){ VOICE.now=''; setTimeout(voiceListen,250); return; }
+    VOICE.now=items[i][2]; speak(items[i][0], items[i][1], null, function(){ next(i+1); });
+  })(0);
+}
+function voiceRender(){
+  if(!VOICE.on) return;
+  var st=voiceState(), me=voiceLast('me'), le=voiceLast('lena');
+  var sig=[st,VOICE.partial,VOICE.msg,pendingError?1:0,C.messages.length,VOICE.fixSpeak,VOICE.hideText,VOICE.es,VOICE.now,me&&me.fix?1:0].join('|');
+  if(sig===VOICE.sig) return; VOICE.sig=sig;
+  var v=$('voiceView'), top=h('div','vv-top');
+  var x=h('button','btn','✕ Salir'); x.type='button'; x.addEventListener('click',voiceClose);
+  top.append(h('b',null,'Modo voz'), x);
+  var ow=h('div','vv-orbwrap'), orb=h('button','vv-orb '+st, st==='listen'?'🎙':st==='speak'?'🔊':st==='think'?'…':'🎙'); orb.type='button'; orb.setAttribute('aria-label','Hablar o parar'); orb.addEventListener('click',voiceTap);
+  var lab={listen:'Te escucho… (toca para parar)', think:'Lena está pensando…', speak:(VOICE.now==='fix'?'Corrección…':'Lena habla (toca para saltar)'), idle:'Toca el círculo para hablar'}[st];
+  ow.append(orb, h('div','vv-lab',lab)); var vm=VOICE.msg||(pendingError&&!busy?pendingError.text:''); if(vm) ow.append(h('p','note',vm));
+  v.replaceChildren(top, ow);
+  var said=VOICE.partial || (me?me.de:'');
+  if(said){ var c1=h('div','vv-card'); c1.append(h('div','section-label','Tú'), h('div','t',said)); c1.lang='de'; v.append(c1); }
+  if(me&&me.fix&&!VOICE.partial){ var c2=h('div','vv-card fix'); c2.append(h('div','section-label',me.fix.es?'En alemán':'Mejor así'), h('div','t',me.fix.de)); if(me.fix.note) c2.append(h('p','note',me.fix.note)); var sp=miniSpeak(me.fix.de,'Escuchar la corrección'); c2.append(sp); v.append(c2); }
+  if(le){
+    var c3=h('div','vv-card'); c3.append(h('div','section-label','Lena'));
+    if(VOICE.hideText) c3.append(h('p','note','Texto oculto: escucha y responde. Pulsa «Mostrar texto» si te pierdes.')); else { var tt=h('div','t',le.de); tt.lang='de'; c3.append(tt); }
+    if(VOICE.es && le.es) c3.append(h('p','note',le.es));
+    var rp=h('button','btn','🔁 Repetir'); rp.type='button'; rp.addEventListener('click',function(){ speak(le.de,null,null,function(){}); }); c3.append(rp);
+    v.append(c3);
+  }
+  var op=h('div','vv-opts');
+  [['fixSpeak','Leer mis correcciones en voz'],['hideText','Ocultar texto de Lena'],['es','Ver traducción']].forEach(function(o){
+    var b=h('button','chip'+(VOICE[o[0]]?' strong':''),o[1]); b.type='button'; b.setAttribute('aria-pressed',String(!!VOICE[o[0]])); b.addEventListener('click',function(){ VOICE[o[0]]=!VOICE[o[0]]; voiceRender(); }); op.append(b);
+  });
+  v.append(op);
+}
+$('voiceBtn').addEventListener('click',voiceOpen);
 
 /* ---------- Start ---------- */
 if(NATIVE) $('micBtn').classList.add('native');

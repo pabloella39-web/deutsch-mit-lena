@@ -10,6 +10,9 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
+import android.speech.RecognitionListener;
+import android.speech.SpeechRecognizer;
+import android.content.pm.PackageManager;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.content.ClipData;
@@ -311,6 +314,69 @@ public class MainActivity extends Activity {
         } catch (Exception ignored) { }
     }
 
+    private SpeechRecognizer live;
+    private String liveLang = "de-DE";
+
+    private void destroyLive() {
+        if (live != null) { try { live.cancel(); live.destroy(); } catch (Exception ignored) {} live = null; }
+    }
+
+    private void startLive(String lang) {
+        liveLang = lang;
+        if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission("android.permission.RECORD_AUDIO") != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 98);
+            return;
+        }
+        if (!SpeechRecognizer.isRecognitionAvailable(this)) {
+            js("window.__liveError && window.__liveError('unavailable')");
+            return;
+        }
+        destroyLive();
+        live = SpeechRecognizer.createSpeechRecognizer(this);
+        live.setRecognitionListener(new RecognitionListener() {
+            public void onReadyForSpeech(Bundle b) { js("window.__liveReady && window.__liveReady()"); }
+            public void onBeginningOfSpeech() {}
+            public void onRmsChanged(float v) {}
+            public void onBufferReceived(byte[] b) {}
+            public void onEndOfSpeech() {}
+            public void onEvent(int t, Bundle b) {}
+            public void onPartialResults(Bundle b) {
+                ArrayList<String> r = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                if (r != null && !r.isEmpty() && r.get(0) != null) js("window.__livePartial && window.__livePartial(" + JSONObject.quote(r.get(0)) + ")");
+            }
+            public void onResults(Bundle b) {
+                ArrayList<String> r = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                if (r != null && !r.isEmpty() && r.get(0) != null) js("window.__liveResult && window.__liveResult(" + JSONObject.quote(r.get(0)) + ")");
+                else js("window.__liveError && window.__liveError('nomatch')");
+            }
+            public void onError(int e) {
+                String c = (e == SpeechRecognizer.ERROR_NO_MATCH || e == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) ? "nomatch"
+                        : e == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ? "perm"
+                        : e == SpeechRecognizer.ERROR_NETWORK || e == SpeechRecognizer.ERROR_NETWORK_TIMEOUT ? "network" : "error";
+                js("window.__liveError && window.__liveError('" + c + "')");
+            }
+        });
+        Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang);
+        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, lang);
+        i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
+        i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
+        i.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, getPackageName());
+        i.putExtra("android.speech.extra.SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS", 1800L);
+        i.putExtra("android.speech.extra.SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS", 1800L);
+        live.startListening(i);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
+        super.onRequestPermissionsResult(code, perms, res);
+        if (code == 98) {
+            if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) startLive(liveLang);
+            else js("window.__liveError && window.__liveError('perm')");
+        }
+    }
+
     private void startSpeech(String lang) {
         Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
@@ -610,6 +676,16 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void listenLive(String lang) {
+            runOnUiThread(() -> startLive(lang == null || lang.isEmpty() ? "de-DE" : lang));
+        }
+
+        @JavascriptInterface
+        public void stopLive() {
+            runOnUiThread(() -> destroyLive());
+        }
+
+        @JavascriptInterface
         public void openUrl(String url) {
             runOnUiThread(() -> openExternal(Uri.parse(url)));
         }
@@ -634,6 +710,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        destroyLive();
         if (tts != null) {
             tts.stop();
             tts.shutdown();

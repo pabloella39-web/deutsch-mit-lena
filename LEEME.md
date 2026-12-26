@@ -149,3 +149,8 @@ Nueva pestaña «Libro»: eliges el PDF del libro en tu tablet (queda guardado s
 - Leer: fuente "Del libro" (28 textos o una página cualquiera); la app lee la página del PDF del usuario con visión y crea 9 preguntas.
 - ~410 palabras del libro añadidas a las palabras de clase.
 - El PDF del libro NO está en el repositorio (copyright): se carga desde Libro → ＋ Añadir libro.
+
+## v37 – Modo voz
+- Botón "🎙 Modo voz" en la barra del tema (conversación): pantalla completa, reconocimiento dentro de la app (sin ventana de Google), Lena responde hablando, dice la corrección ("Besser: …") y vuelve a escuchar sola.
+- Opciones: leer correcciones en voz, ocultar el texto de Lena, ver traducción. Toca el círculo para hablar, parar o saltar.
+- Nuevo permiso de micrófono (RECORD_AUDIO).
